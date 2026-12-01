@@ -48,13 +48,13 @@ function EmailScrambler() {
     <a
       href={`mailto:${originalEmail}`}
       onMouseEnter={startScramble}
-      className="flex items-center gap-3 font-mono text-sm sm:text-base md:text-lg text-accent tracking-wider uppercase font-semibold relative py-2 group select-all cursor-pointer"
+      className="flex items-center gap-2.5 sm:gap-3 font-mono text-xs sm:text-base md:text-lg text-accent tracking-wider uppercase font-semibold relative py-2 group select-all cursor-pointer max-w-full"
     >
       <Mail className="w-4 h-4 text-accent shrink-0 group-hover:rotate-12 transition-transform duration-300" />
-      <span className="relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100">
+      <span className="break-all relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100">
         {displayText}
       </span>
-      <ArrowUpRight className="w-4 h-4 text-accent opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1 group-hover:-translate-y-1" />
+      <ArrowUpRight className="w-4 h-4 text-accent shrink-0 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1 group-hover:-translate-y-1" />
     </a>
   );
 }
@@ -91,7 +91,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full pt-32 pb-12 px-6 md:px-16 border-t border-borderDark z-10 bg-background"
+      className="relative w-full pt-20 md:pt-32 pb-24 sm:pb-12 px-4 sm:px-6 md:px-16 border-t border-borderDark z-10 bg-background"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-16">
         
@@ -104,12 +104,18 @@ export default function Contact() {
         </div>
 
         {/* Main content grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+        <div
+          data-curtain-reveal
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start"
+        >
           
           {/* Left Column: Header CTAs and Resume Shortcut */}
           <div className="lg:col-span-6 flex flex-col justify-between lg:min-h-[420px] gap-10">
             <div className="w-full flex flex-col items-start gap-6">
-              <h2 className="text-5xl md:text-7xl font-syne font-extrabold uppercase leading-none tracking-tight select-none flex flex-col">
+              <h2
+                data-velocity-skew
+                className="text-4xl sm:text-5xl md:text-7xl font-syne font-extrabold uppercase leading-none tracking-tight select-none flex flex-col will-change-transform"
+              >
                 <span className="text-stroke">LET&apos;S BUILD</span>
                 <span className="text-foreground">SOMETHING</span>
               </h2>
@@ -143,7 +149,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <div className="lg:col-span-6 border border-borderDark bg-cardBg p-8 relative shadow-xl">
+          <div className="lg:col-span-6 border border-borderDark bg-cardBg p-5 sm:p-8 relative shadow-xl">
             <div className="absolute top-2.5 right-4 font-mono text-[8px] text-mutedGray/50 select-none">
               SECURE_MAIL_v1.0
             </div>

@@ -123,7 +123,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full pt-6 pb-24 px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden select-none"
+      className="relative w-full pt-10 pb-20 md:pt-12 md:pb-24 px-4 sm:px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden select-none"
     >
       {/* Background Watermark */}
       <div className="absolute right-0 top-0 pointer-events-none select-none text-borderDark font-syne font-extrabold text-[12rem] md:text-[20rem] opacity-30 leading-none -translate-y-12 translate-x-12">
@@ -143,7 +143,10 @@ export default function Skills() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-syne font-extrabold text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight">
+            <h2
+              data-velocity-skew
+              className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
+            >
               DEVELOPER STACK
             </h2>
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
@@ -154,7 +157,10 @@ export default function Skills() {
         </div>
 
         {/* Solar System + Right Panel side-by-side */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div
+          data-curtain-reveal
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
+        >
 
           {/* LEFT — Solar System */}
           <div className="flex flex-col items-center gap-6">
@@ -427,7 +433,7 @@ export default function Skills() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex-1 border border-borderDark/40 bg-cardBg/20 flex flex-col items-center justify-center gap-6 p-10 min-h-[420px]"
+                  className="flex-1 border border-borderDark/40 bg-cardBg/20 flex flex-col items-center justify-center gap-6 p-6 sm:p-10 min-h-[300px] sm:min-h-[420px]"
                 >
                   {/* Placeholder orbit rings decoration */}
                   <div className="relative w-24 h-24 flex items-center justify-center">
@@ -610,7 +616,7 @@ export default function Skills() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div data-curtain-reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {certificationsData.map((cert, index) => (
               <a
                 key={cert.title}

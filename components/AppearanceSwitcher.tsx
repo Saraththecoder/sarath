@@ -136,7 +136,7 @@ export default function AppearanceSwitcher() {
   return (
     <>
       {/* Floating Appearance Trigger Button */}
-      <div className="fixed bottom-6 left-6 z-50">
+      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50">
         <button
           ref={triggerRef}
           type="button"
@@ -146,23 +146,23 @@ export default function AppearanceSwitcher() {
           }}
           aria-label="Toggle Appearance Theme Picker"
           aria-expanded={isOpen}
-          className={`flex flex-col items-center justify-center w-16 h-16 bg-background border-2 border-foreground ${
+          className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
             isOpen
               ? "shadow-none translate-x-[4px] translate-y-[4px] border-accent"
               : "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
           } rounded-none transition-all duration-200 group`}
         >
           {isOpen ? (
-            <X className="w-5 h-5 text-accent" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
           ) : (
             <div className="flex flex-col items-center justify-center">
               <span
-                className="w-6 h-6 border border-foreground/40 block group-hover:scale-105 transition-transform"
+                className="w-4 h-4 sm:w-6 sm:h-6 border border-foreground/40 block group-hover:scale-105 transition-transform"
                 style={{
                   background: `linear-gradient(135deg, ${triggerSwatch[0]} 33.3%, ${triggerSwatch[1]} 33.3%, ${triggerSwatch[1]} 66.6%, ${triggerSwatch[2]} 66.6%)`,
                 }}
               />
-              <span className="font-mono text-[7px] text-mutedGray uppercase tracking-widest mt-1">
+              <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5 sm:mt-1">
                 THEME
               </span>
             </div>
@@ -181,7 +181,7 @@ export default function AppearanceSwitcher() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             role="dialog"
             aria-label="Appearance Theme Settings"
-            className="fixed bottom-24 left-4 md:left-6 w-[calc(100vw-2rem)] sm:w-[460px] max-h-[calc(100vh-8rem)] overflow-y-auto bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] p-5 z-50 rounded-none"
+            className="fixed bottom-20 sm:bottom-24 left-4 sm:left-6 w-[calc(100vw-2rem)] sm:w-[460px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[calc(100dvh-8rem)] overflow-y-auto bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] p-4 sm:p-5 z-50 rounded-none"
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
@@ -282,7 +282,7 @@ export default function AppearanceSwitcher() {
             </div>
 
             {/* Interactive Sound & Haptics Controls */}
-            <div className="mt-3 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+            <div className="mt-3 pt-3 border-t border-borderDark flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-widest text-mutedGray">
                 FEEDBACK
               </span>

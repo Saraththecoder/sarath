@@ -189,7 +189,7 @@ export default function TerminalConsole() {
   return (
     <section
       id="console"
-      className="relative w-full py-24 px-6 md:px-16 border-t border-borderDark z-10 bg-background"
+      className="relative w-full py-16 md:py-24 px-4 sm:px-6 md:px-16 border-t border-borderDark z-10 bg-background"
     >
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
         {/* Section Header */}
@@ -202,6 +202,7 @@ export default function TerminalConsole() {
 
         {/* Terminal Window */}
         <div 
+          data-curtain-reveal
           onClick={focusInput}
           className="w-full max-w-4xl mx-auto border border-borderDark bg-cardBg shadow-lg rounded-none overflow-hidden cursor-text"
         >
@@ -224,14 +225,14 @@ export default function TerminalConsole() {
           {/* Terminal Console Output area */}
           <div 
             ref={consoleBodyRef}
-            className="w-full h-80 overflow-y-auto p-6 flex flex-col gap-4"
+            className="w-full h-64 sm:h-80 overflow-y-auto p-4 sm:p-6 flex flex-col gap-4"
           >
             {history.map((item, idx) => (
               <div key={idx} className="flex flex-col gap-1.5">
                 {item.command !== "welcome" && (
-                  <div className="flex items-center gap-2 font-mono text-xs">
+                  <div className="flex items-center gap-2 font-mono text-xs flex-wrap">
                     <span className="text-accent font-semibold">guest@skb-portfolio:~$</span>
-                    <span className="text-foreground font-medium">{item.command}</span>
+                    <span className="text-foreground font-medium break-all">{item.command}</span>
                   </div>
                 )}
                 <div>{item.output}</div>
@@ -240,8 +241,10 @@ export default function TerminalConsole() {
           </div>
 
           {/* Prompt input field */}
-          <div className="w-full bg-cardElevated border-t border-borderDark px-6 py-4 flex items-center gap-2">
-            <span className="font-mono text-xs text-accent font-semibold shrink-0">guest@skb-portfolio:~$</span>
+          <div className="w-full bg-cardElevated border-t border-borderDark px-3 sm:px-6 py-3.5 sm:py-4 flex items-center gap-2">
+            <span className="font-mono text-[11px] sm:text-xs text-accent font-semibold shrink-0">
+              <span className="hidden sm:inline">guest@skb-portfolio:</span>~$
+            </span>
             <input
               ref={inputRef}
               type="text"

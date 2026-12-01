@@ -13,224 +13,225 @@ export default function Hero() {
   const ctaRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Three.js Interactive Particle Grid Effect
+  // Three.js Interactive 3D Wireframe Topographic Ripple
   useEffect(() => {
     if (typeof window === "undefined" || !canvasRef.current) return;
-    
-    // Check if mobile for performance
-    if (window.innerWidth < 768) {
-      return;
-    }
 
-    // Dynamic import of Three.js to prevent SSR issues
+    const isSmallScreen = window.innerWidth < 768;
+
     let THREE: typeof import("three");
     let renderer: import("three").WebGLRenderer;
     let scene: import("three").Scene;
-    let camera: import("three").OrthographicCamera;
-    let particles: import("three").Points;
+    let camera: import("three").PerspectiveCamera;
     let animationId: number;
+    let mounted = true;
 
     const initThree = async () => {
       THREE = await import("three");
-      
-      const canvas = canvasRef.current!;
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
+      if (!mounted || !canvasRef.current) return;
 
-      // Scene
+      const canvas = canvasRef.current;
+      const width = canvas.clientWidth || window.innerWidth;
+      const height = canvas.clientHeight || window.innerHeight;
+
       scene = new THREE.Scene();
 
-      // Camera
-      camera = new THREE.OrthographicCamera(
-        -width / 2,
-        width / 2,
-        height / 2,
-        -height / 2,
-        1,
-        1000
-      );
-      camera.position.z = 500;
+      camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 200);
+      camera.position.set(0, 5.2, 13.5);
+      camera.lookAt(0, -0.6, 0);
 
-      // Renderer
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: !isSmallScreen,
         alpha: true,
       });
       renderer.setSize(width, height, false);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmallScreen ? 1.5 : 2));
 
-      // Particle Grid Setup
-      const dotsX = 60;
-      const dotsY = 35;
-      const gapX = width / (dotsX - 1);
-      const gapY = height / (dotsY - 1);
+      // 3D Wireframe Terrain Plane (lighter mesh density on mobile)
+      const segX = isSmallScreen ? 26 : 56;
+      const segY = isSmallScreen ? 18 : 34;
+      const geometry = new THREE.PlaneGeometry(36, 22, segX, segY);
+      const posAttr = geometry.attributes.position;
+      const vertexCount = posAttr.count;
+      const baseX = new Float32Array(vertexCount);
+      const baseY = new Float32Array(vertexCount);
 
-      const numParticles = dotsX * dotsY;
-      const positions = new Float32Array(numParticles * 3);
-      const initialPositions = new Float32Array(numParticles * 3);
-      const velocities = new Float32Array(numParticles * 3);
-
-      let idx = 0;
-      for (let y = 0; y < dotsY; y++) {
-        const posY = -height / 2 + y * gapY;
-        for (let x = 0; x < dotsX; x++) {
-          const posX = -width / 2 + x * gapX;
-          
-          positions[idx * 3] = posX;
-          positions[idx * 3 + 1] = posY;
-          positions[idx * 3 + 2] = 0;
-
-          initialPositions[idx * 3] = posX;
-          initialPositions[idx * 3 + 1] = posY;
-          initialPositions[idx * 3 + 2] = 0;
-
-          velocities[idx * 3] = 0;
-          velocities[idx * 3 + 1] = 0;
-          velocities[idx * 3 + 2] = 0;
-
-          idx++;
-        }
+      for (let i = 0; i < vertexCount; i++) {
+        baseX[i] = posAttr.getX(i);
+        baseY[i] = posAttr.getY(i);
       }
-
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
-      // Draw custom circles for particles (white sprite tinted dynamically by material.color)
-      const canvasSprite = document.createElement("canvas");
-      canvasSprite.width = 16;
-      canvasSprite.height = 16;
-      const ctxSprite = canvasSprite.getContext("2d");
-      if (ctxSprite) {
-        ctxSprite.beginPath();
-        ctxSprite.arc(8, 8, 5, 0, Math.PI * 2);
-        ctxSprite.fillStyle = "#FFFFFF";
-        ctxSprite.fill();
-      }
-      const texture = new THREE.CanvasTexture(canvasSprite);
 
       const getAccentColor = () =>
         getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E50914";
 
-      const material = new THREE.PointsMaterial({
+      const wireMaterial = new THREE.MeshBasicMaterial({
         color: getAccentColor(),
-        size: 8,
-        map: texture,
+        wireframe: true,
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.2,
+      });
+
+      const pointsMaterial = new THREE.PointsMaterial({
+        color: getAccentColor(),
+        size: 0.065,
+        transparent: true,
+        opacity: 0.48,
         depthWrite: false,
       });
 
+      const mesh = new THREE.Mesh(geometry, wireMaterial);
+      mesh.rotation.x = -Math.PI / 2.35;
+      mesh.position.set(0, -1.1, 0);
+
+      const points = new THREE.Points(geometry, pointsMaterial);
+      points.rotation.copy(mesh.rotation);
+      points.position.copy(mesh.position);
+
+      scene.add(mesh);
+      scene.add(points);
+
       const onThemeChange = () => {
-        material.color.set(getAccentColor());
+        const nextColor = getAccentColor();
+        wireMaterial.color.set(nextColor);
+        pointsMaterial.color.set(nextColor);
       };
       window.addEventListener("portfolio-theme-change", onThemeChange);
 
-      particles = new THREE.Points(geometry, material);
-      scene.add(particles);
+      // Raycast pointer onto the tilted 3D wireframe plane
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2(-99, -99);
+      const planeNormal = new THREE.Vector3(0, 0, 1).applyEuler(mesh.rotation).normalize();
+      const virtualPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(planeNormal, mesh.position);
+      const intersectPt = new THREE.Vector3();
+      const localHit = new THREE.Vector3();
 
-      // Mouse tracking in Three.js coordinates
-      const mouse = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
+      const targetPointer = { x: 0, y: 0, active: false };
+      const smoothHit = { x: 0, y: 0, strength: 0 };
+      const shockwaves: { x: number; y: number; start: number }[] = [];
 
-      const onMouseMove = (event: MouseEvent) => {
+      const updatePointer = (clientX: number, clientY: number) => {
         const rect = canvas.getBoundingClientRect();
-        const rawX = event.clientX - rect.left;
-        const rawY = event.clientY - rect.top;
-
-        mouse.targetX = rawX - width / 2;
-        mouse.targetY = -(rawY - height / 2);
+        if (!rect.width || !rect.height) return;
+        const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
+        pointerNDC.set(nx, ny);
+        targetPointer.x = nx;
+        targetPointer.y = ny;
+        targetPointer.active = true;
       };
 
+      const onMouseMove = (e: MouseEvent) => updatePointer(e.clientX, e.clientY);
+      const onTouchMove = (e: TouchEvent) => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      };
       const onMouseLeave = () => {
-        mouse.targetX = -9999;
-        mouse.targetY = -9999;
+        targetPointer.active = false;
+      };
+      const triggerShockwave = (clientX: number, clientY: number) => {
+        updatePointer(clientX, clientY);
+        raycaster.setFromCamera(pointerNDC, camera);
+        if (raycaster.ray.intersectPlane(virtualPlane, intersectPt)) {
+          localHit.copy(intersectPt);
+          mesh.worldToLocal(localHit);
+          shockwaves.push({ x: localHit.x, y: localHit.y, start: performance.now() * 0.001 });
+          if (shockwaves.length > 4) shockwaves.shift();
+        }
+      };
+      const onClick = (e: MouseEvent) => triggerShockwave(e.clientX, e.clientY);
+      const onTouchStart = (e: TouchEvent) => {
+        if (e.touches[0]) triggerShockwave(e.touches[0].clientX, e.touches[0].clientY);
       };
 
-      window.addEventListener("mousemove", onMouseMove);
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: true });
+      window.addEventListener("click", onClick, { passive: true });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
       canvas.addEventListener("mouseleave", onMouseLeave);
 
-      // Resize listener
       const onResize = () => {
         if (!canvasRef.current) return;
         const newW = canvasRef.current.clientWidth;
         const newH = canvasRef.current.clientHeight;
+        if (!newW || !newH) return;
 
-        camera.left = -newW / 2;
-        camera.right = newW / 2;
-        camera.top = newH / 2;
-        camera.bottom = -newH / 2;
+        camera.aspect = newW / newH;
         camera.updateProjectionMatrix();
-
         renderer.setSize(newW, newH, false);
       };
       window.addEventListener("resize", onResize);
 
-      // Physics/Animation Loop
+      const startTime = performance.now() * 0.001;
+
       const animate = () => {
         animationId = requestAnimationFrame(animate);
+        const now = performance.now() * 0.001;
+        const t = now - startTime;
 
-        // Smooth mouse coords
-        if (mouse.targetX !== -9999) {
-          if (mouse.x === -9999) {
-            mouse.x = mouse.targetX;
-            mouse.y = mouse.targetY;
-          } else {
-            mouse.x += (mouse.targetX - mouse.x) * 0.15;
-            mouse.y += (mouse.targetY - mouse.y) * 0.15;
+        // Smooth camera parallax + scroll pitch
+        const scrollRatio = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+        const camTargetX = targetPointer.active ? targetPointer.x * 0.9 : 0;
+        const camTargetY = 5.2 + (targetPointer.active ? targetPointer.y * 0.45 : 0) - scrollRatio * 1.4;
+        camera.position.x += (camTargetX - camera.position.x) * 0.05;
+        camera.position.y += (camTargetY - camera.position.y) * 0.05;
+        camera.lookAt(0, -0.6 - scrollRatio * 0.8, 0);
+
+        // Raycast cursor hit onto mesh local space
+        if (targetPointer.active) {
+          raycaster.setFromCamera(pointerNDC, camera);
+          if (raycaster.ray.intersectPlane(virtualPlane, intersectPt)) {
+            localHit.copy(intersectPt);
+            mesh.worldToLocal(localHit);
+            smoothHit.x += (localHit.x - smoothHit.x) * 0.14;
+            smoothHit.y += (localHit.y - smoothHit.y) * 0.14;
+            smoothHit.strength += (1 - smoothHit.strength) * 0.12;
           }
         } else {
-          mouse.x = -9999;
-          mouse.y = -9999;
+          smoothHit.strength += (0 - smoothHit.strength) * 0.08;
         }
 
-        const posAttr = geometry.attributes.position;
-        const positionsArr = posAttr.array as Float32Array;
+        // Expire old shockwaves
+        while (shockwaves.length > 0 && now - shockwaves[0].start > 2.4) {
+          shockwaves.shift();
+        }
 
-        const warpRadius = 90;
-        const warpForce = 0.45;
-        const springForce = 0.08;
-        const damping = 0.85;
+        const arr = posAttr.array as Float32Array;
+        for (let i = 0; i < vertexCount; i++) {
+          const vx = baseX[i];
+          const vy = baseY[i];
 
-        for (let i = 0; i < numParticles; i++) {
-          const px = positionsArr[i * 3];
-          const py = positionsArr[i * 3 + 1];
+          // Flowing topographic wave
+          let z =
+            Math.sin(vx * 0.34 + t * 0.9) * Math.cos(vy * 0.38 + t * 0.7) * 0.55 +
+            Math.sin((vx + vy) * 0.22 - t * 0.6) * 0.25;
 
-          const homeX = initialPositions[i * 3];
-          const homeY = initialPositions[i * 3 + 1];
-
-          let vx = velocities[i * 3];
-          let vy = velocities[i * 3 + 1];
-
-          // Home force (spring)
-          const homeDx = homeX - px;
-          const homeDy = homeY - py;
-          vx += homeDx * springForce;
-          vy += homeDy * springForce;
-
-          // Mouse warp force (repulsion)
-          if (mouse.x !== -9999) {
-            const mdx = px - mouse.x;
-            const mdy = py - mouse.y;
-            const dist = Math.sqrt(mdx * mdx + mdy * mdy);
-
-            if (dist < warpRadius) {
-              const push = (1 - dist / warpRadius) * warpForce;
-              // Repulse away from cursor
-              const angle = Math.atan2(mdy, mdx);
-              vx += Math.cos(angle) * push * 12;
-              vy += Math.sin(angle) * push * 12;
+          // Cursor magnetic ripple
+          if (smoothHit.strength > 0.01) {
+            const dx = vx - smoothHit.x;
+            const dy = vy - smoothHit.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 6.5) {
+              const falloff = Math.exp(-dist * 0.42);
+              z += Math.sin(dist * 2.4 - t * 5.5) * 0.75 * falloff * smoothHit.strength;
             }
           }
 
-          // Apply velocity and damping
-          vx *= damping;
-          vy *= damping;
+          // Click shockwaves
+          for (let s = 0; s < shockwaves.length; s++) {
+            const sw = shockwaves[s];
+            const age = now - sw.start;
+            const radius = age * 9.5;
+            const dx = vx - sw.x;
+            const dy = vy - sw.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const ringDist = Math.abs(dist - radius);
+            if (ringDist < 2.2) {
+              const env = (1 - ringDist / 2.2) * Math.max(0, 1 - age / 2.4);
+              z += Math.sin((dist - radius) * 2.8) * 1.15 * env;
+            }
+          }
 
-          positionsArr[i * 3] += vx;
-          positionsArr[i * 3 + 1] += vy;
-
-          velocities[i * 3] = vx;
-          velocities[i * 3 + 1] = vy;
+          arr[i * 3 + 2] = z;
         }
 
         posAttr.needsUpdate = true;
@@ -239,13 +240,18 @@ export default function Hero() {
 
       animate();
 
-      // Clean up closure variables
       return () => {
         window.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("click", onClick);
+        window.removeEventListener("touchstart", onTouchStart);
         window.removeEventListener("resize", onResize);
         window.removeEventListener("portfolio-theme-change", onThemeChange);
-        if (canvas) canvas.removeEventListener("mouseleave", onMouseLeave);
+        canvas.removeEventListener("mouseleave", onMouseLeave);
         cancelAnimationFrame(animationId);
+        geometry.dispose();
+        wireMaterial.dispose();
+        pointsMaterial.dispose();
         renderer.dispose();
       };
     };
@@ -256,6 +262,7 @@ export default function Hero() {
     });
 
     return () => {
+      mounted = false;
       if (cleanupFn) cleanupFn();
     };
   }, []);
@@ -303,25 +310,28 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative w-full min-h-screen flex flex-col justify-between items-start px-6 md:px-16 py-12 select-none overflow-hidden"
+      className="relative w-full min-h-[100dvh] flex flex-col justify-between items-start px-4 sm:px-6 md:px-16 py-8 sm:py-12 select-none overflow-hidden"
     >
       {/* Three.js interactive canvas in the background */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block"
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 block"
       />
 
       {/* Top spacing / Header spacer */}
-      <div className="w-full flex justify-between items-center z-10">
-        <span className="mono-label tracking-[0.25em] text-accent font-semibold">
+      <div className="w-full flex flex-wrap justify-between items-center gap-2 z-10">
+        <span className="mono-label tracking-[0.2em] sm:tracking-[0.25em] text-accent font-semibold">
           SARATH KUMAR BHASA
         </span>
         <span className="mono-label text-mutedGray">PORTFOLIO &copy; 2026</span>
       </div>
 
       {/* Hero center copy */}
-      <div className="w-full flex flex-col items-start z-10 my-auto pt-20 pb-10">
-        <h1 className="text-huge font-syne font-extrabold tracking-tight select-none uppercase mb-6 flex flex-col leading-none">
+      <div className="w-full flex flex-col items-start z-10 my-auto pt-14 sm:pt-20 pb-8 sm:pb-10">
+        <h1
+          data-velocity-skew
+          className="text-huge font-syne font-extrabold tracking-tight select-none uppercase mb-6 flex flex-col leading-none will-change-transform"
+        >
           <span ref={titleLine1Ref} className="text-stroke block">
             SARATH
           </span>

@@ -125,7 +125,7 @@ export default function RoadTripJourney() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const scrollTriggerRef = useRef<any>(null);
   const autoplayTweenRef = useRef<gsap.core.Tween | null>(null);
-  const logsEndRef = useRef<HTMLDivElement>(null);
+  const logsContainerRef = useRef<HTMLDivElement>(null);
 
   const [checkpointPoints, setCheckpointPoints] = useState<Array<{ x: number; y: number }>>([]);
   const [activeIdx, setActiveIdx] = useState(-1);
@@ -224,13 +224,15 @@ export default function RoadTripJourney() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Auto-scroll telemetry log console
+  // Auto-scroll telemetry log console inside its own box without hijacking page scroll
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (logsContainerRef.current) {
+      logsContainerRef.current.scrollTop = logsContainerRef.current.scrollHeight;
+    }
   }, [logs]);
 
   // Compute exact coordinates of checkpoints on the SVG road path in viewBox coordinates
@@ -395,7 +397,7 @@ export default function RoadTripJourney() {
   return (
     <div 
       ref={containerRef} 
-      className="relative w-full h-screen bg-background text-foreground z-10 select-none border-t border-borderDark overflow-hidden"
+      className="relative w-full h-[100dvh] bg-background text-foreground z-10 select-none border-t border-borderDark overflow-hidden"
     >
       {/* Floating Particles in Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -433,10 +435,10 @@ export default function RoadTripJourney() {
       </svg>
 
       {/* Viewport content */}
-      <div className="relative h-full w-full flex flex-col justify-between overflow-hidden py-4 px-6 md:py-6 md:px-12 z-10">
+      <div className="relative h-full w-full flex flex-col justify-between overflow-hidden pt-4 pb-16 sm:pb-20 lg:py-6 px-4 sm:px-6 md:px-12 z-10 gap-2">
         
         {/* Dashboard Top Header */}
-        <div className="w-full flex items-center justify-between border-b border-borderDark pb-4 z-20">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-3 sm:pb-4 z-20 shrink-0">
           <div className="flex items-center gap-3">
             <span className="font-mono text-sm tracking-widest text-accent font-bold">04 //</span>
             <h2 className="font-syne font-extrabold text-lg md:text-xl uppercase tracking-tight text-foreground">
@@ -461,7 +463,7 @@ export default function RoadTripJourney() {
         </div>
 
         {/* Dashboard Main Console Panel */}
-        <div className="flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-2 lg:py-4 overflow-hidden">
+        <div className="flex-grow min-h-0 w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-center py-1 lg:py-4 overflow-hidden">
           
           {/* LEFT: Mission Control & Telemetry Panel (5 cols) */}
           {!isMobile ? (
@@ -597,30 +599,71 @@ export default function RoadTripJourney() {
                   <span>TELEMETRY CONSOLE STREAM</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
-                <div className="p-3 font-mono text-[8px] text-mutedGray overflow-y-auto flex flex-col gap-1 h-24 select-text">
+                <div ref={logsContainerRef} className="p-3 font-mono text-[8px] text-mutedGray overflow-y-auto flex flex-col gap-1 h-24 select-text">
                   {logs.map((log, i) => (
                     <div key={i} className="leading-relaxed">
                       <span className="text-accent mr-1">&gt;</span>
                       {log}
                     </div>
                   ))}
-                  <div ref={logsEndRef} />
                 </div>
               </div>
 
             </div>
-          ) : null}
+          ) : (
+            /* Mobile / Tablet compact telemetry banner in-flow (no overlap) */
+            <div className="col-span-1 z-20">
+              <div
+                className="p-3 border bg-cardBg/95 backdrop-blur-md flex items-center justify-between gap-3"
+                style={{
+                  borderColor: activeIdx !== -1 ? MILESTONES_DATA[activeIdx].color : "var(--border-dark)",
+                }}
+              >
+                {activeIdx === -1 ? (
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-mono text-[8px] uppercase tracking-widest text-accent font-bold">
+                      ROUTE INITIALIZED // READY
+                    </span>
+                    <p className="font-mono text-[9px] text-mutedGray uppercase truncate">
+                      SCROLL OR TAP PLAY SIMULATION BELOW
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex flex-col gap-0.5 min-w-0">
+                      <span className="font-mono text-[8px] uppercase tracking-widest text-mutedGray">
+                        {MILESTONES_DATA[activeIdx].date} &bull; {MILESTONES_DATA[activeIdx].org}
+                      </span>
+                      <h4 className="font-syne font-extrabold text-foreground text-xs uppercase tracking-tight truncate">
+                        {MILESTONES_DATA[activeIdx].title}
+                      </h4>
+                    </div>
+                    <div
+                      className="w-7 h-7 shrink-0 flex items-center justify-center border"
+                      style={{
+                        borderColor: MILESTONES_DATA[activeIdx].color,
+                        backgroundColor: `${MILESTONES_DATA[activeIdx].color}20`,
+                        color: MILESTONES_DATA[activeIdx].color,
+                      }}
+                    >
+                      {MILESTONES_DATA[activeIdx].icon}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* RIGHT: Visual Highway Simulator (7 cols) */}
-          <div className="col-span-1 lg:col-span-7 h-full w-full flex items-center justify-center relative min-h-[350px] lg:min-h-0 z-10">
-            <div className="w-full h-full border border-borderDark bg-cardBg backdrop-blur-md relative overflow-hidden flex items-center justify-center p-4">
+          <div className="col-span-1 lg:col-span-7 h-full w-full flex items-center justify-center relative min-h-[180px] sm:min-h-[260px] lg:min-h-0 z-10">
+            <div className="w-full h-full border border-borderDark bg-cardBg backdrop-blur-md relative overflow-hidden flex items-center justify-center p-2 sm:p-4">
               
               {/* Simulator Grid overlay */}
               <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
 
               {/* Main Highway SVG */}
               <svg
-                className="w-full h-full z-10 overflow-visible max-h-[42vh] lg:max-h-[52vh]"
+                className="w-full h-full z-10 overflow-visible max-h-[34dvh] sm:max-h-[42dvh] lg:max-h-[52vh]"
                 viewBox="0 0 1200 600"
                 preserveAspectRatio="xMidYMid meet"
               >
@@ -800,13 +843,13 @@ export default function RoadTripJourney() {
         </div>
 
         {/* Dashboard Bottom Controls Bar */}
-        <div className="w-full border-t border-borderDark pt-4 flex flex-col md:flex-row items-center justify-between gap-4 z-20">
+        <div className="w-full border-t border-borderDark pt-3 sm:pt-4 flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4 z-20 shrink-0">
           
           {/* Simulation Autoplay Console Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={toggleAutoplay}
-              className={`flex items-center gap-2 px-5 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-300 rounded-none border ${
+              className={`flex items-center gap-2 px-4 sm:px-5 py-2 font-mono text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-300 rounded-none border ${
                 isPlaying 
                   ? "bg-amber-500 border-amber-500 text-black font-extrabold"
                   : "bg-accent border-accent text-accentFg font-bold hover:opacity-90"
@@ -835,7 +878,7 @@ export default function RoadTripJourney() {
                   });
                   addLog("SYS: Resetting simulation coordinates to 0.0m.");
                 }}
-                className="flex items-center justify-center p-2.5 border border-borderDark hover:bg-cardElevated hover:text-foreground transition-colors"
+                className="flex items-center justify-center p-2 sm:p-2.5 border border-borderDark hover:bg-cardElevated hover:text-foreground transition-colors"
                 title="Reset Simulation"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -844,13 +887,13 @@ export default function RoadTripJourney() {
           </div>
 
           {/* Shortcut Timeline Markers */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2">
             <span className="font-mono text-[9px] text-mutedGray uppercase mr-2 hidden sm:block">QUICK JUMPS:</span>
             {MILESTONES_DATA.map((milestone, idx) => (
               <button
                 key={milestone.id}
                 onClick={() => handleJumpToMilestone(idx)}
-                className={`px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider border transition-all duration-300 rounded-none ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider border transition-all duration-300 rounded-none ${
                   activeIdx === idx
                     ? "bg-foreground text-background font-extrabold"
                     : "border-borderDark bg-cardBg text-mutedGray hover:border-foreground/50 hover:text-foreground"
@@ -865,55 +908,6 @@ export default function RoadTripJourney() {
           </div>
 
         </div>
-
-        {/* Mobile Overlay Milestone details overlay */}
-        {isMobile && activeIdx !== -1 && (
-          <div className="absolute bottom-24 inset-x-6 z-30 pointer-events-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 15 }}
-                transition={{ duration: 0.3 }}
-                className="p-4 border bg-cardBg/95 backdrop-blur-md flex flex-col gap-2"
-                style={{
-                  borderColor: MILESTONES_DATA[activeIdx].color,
-                  boxShadow: `0 0 16px ${MILESTONES_DATA[activeIdx].glowColor}`,
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[8px] uppercase tracking-widest text-mutedGray bg-foreground/5 border border-foreground/10 px-2 py-0.5 font-semibold">
-                    {MILESTONES_DATA[activeIdx].date}
-                  </span>
-                  
-                  <div 
-                    className="w-6 h-6 flex items-center justify-center border"
-                    style={{ 
-                      borderColor: MILESTONES_DATA[activeIdx].color,
-                      backgroundColor: `${MILESTONES_DATA[activeIdx].color}20`,
-                      color: MILESTONES_DATA[activeIdx].color,
-                    }}
-                  >
-                    {MILESTONES_DATA[activeIdx].icon}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-0.5">
-                  <h4 className="font-syne font-extrabold text-foreground text-xs uppercase tracking-tight leading-tight">
-                    {MILESTONES_DATA[activeIdx].title}
-                  </h4>
-                  <span className="font-mono text-[8px] uppercase tracking-wider font-bold" style={{ color: MILESTONES_DATA[activeIdx].color }}>
-                    {MILESTONES_DATA[activeIdx].org}
-                  </span>
-                </div>
-
-                <p className="font-mono text-[9px] text-mutedGray uppercase tracking-wide leading-relaxed border-t border-borderDark/40 pt-1.5 mt-1">
-                  {MILESTONES_DATA[activeIdx].description}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        )}
 
       </div>
     </div>

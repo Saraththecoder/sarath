@@ -109,7 +109,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative w-full py-24 px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden"
+      className="relative w-full py-16 md:py-24 px-4 sm:px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden"
     >
       {/* Editorial Watermark */}
       <div className="absolute right-0 bottom-0 pointer-events-none select-none text-borderDark font-syne font-extrabold text-[12rem] md:text-[20rem] opacity-30 leading-none translate-y-12 translate-x-12">
@@ -128,7 +128,10 @@ export default function About() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-syne font-extrabold text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight">
+            <h2
+              data-velocity-skew
+              className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
+            >
               WHO I AM
             </h2>
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
@@ -139,11 +142,14 @@ export default function About() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div
+          data-curtain-reveal
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+        >
           
           {/* Left Column: Portrait Card */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="relative group w-full max-w-[340px] aspect-[3/4] select-none">
+            <div className="relative group w-[calc(100%-1.5rem)] sm:w-full max-w-[340px] aspect-[3/4] select-none">
               
               {/* Decorative Accent Borders */}
               <div className="absolute inset-0 border border-borderDark translate-x-2 translate-y-2 group-hover:translate-x-4 group-hover:translate-y-4 transition-transform duration-500 ease-out z-0" />
@@ -278,7 +284,7 @@ export default function About() {
         </div>
 
         {/* Stats Section with Progress indicators */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <div data-curtain-reveal className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
           
           {/* Card 1 */}
           <div className="border border-borderDark bg-cardBg p-8 flex flex-col justify-between gap-6 relative group transition-colors duration-300 hover:border-accent/60">

@@ -204,13 +204,13 @@ export default function Projects() {
               {/* Floating indicators */}
               <motion.div 
                 animate={{ y: isHovered ? -5 : 0 }}
-                className="absolute -top-2 -right-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
+                className="absolute -top-2 right-0 sm:-right-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
               >
                 ❤️ 74 BPM
               </motion.div>
               <motion.div 
                 animate={{ y: isHovered ? 5 : 0 }}
-                className="absolute -bottom-2 -left-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
+                className="absolute -bottom-2 left-0 sm:-left-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
               >
                 ⚡ 640 KCAL
               </motion.div>
@@ -301,25 +301,25 @@ export default function Projects() {
               <motion.div
                 animate={{ scale: [1, 1.08, 1] }}
                 transition={{ repeat: Infinity, duration: 2 }}
-                className="absolute top-[18%] left-[45%] w-8 h-8 rounded-full bg-cardBg border border-blue-500 flex items-center justify-center z-10"
+                className="absolute top-[18%] left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-cardBg border border-blue-500 flex items-center justify-center z-10"
               >
                 <Cpu className="w-4 h-4 text-blue-500" />
               </motion.div>
 
               {/* Secure Node A */}
-              <div className="absolute top-[50%] left-[25%] w-5 h-5 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
+              <div className="absolute top-[50%] left-[28%] -translate-x-1/2 w-5 h-5 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
 
               {/* Suspicious Node B */}
               <motion.div
                 animate={{ scale: [1, 1.2, 1], borderColor: ["#3b82f6", "#ef4444", "#3b82f6"] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
-                className="absolute top-[50%] left-[65%] w-5 h-5 rounded-full bg-red-500/15 border border-red-500 flex items-center justify-center z-10"
+                className="absolute top-[50%] left-[72%] -translate-x-1/2 w-5 h-5 rounded-full bg-red-500/15 border border-red-500 flex items-center justify-center z-10"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
               </motion.div>
 
               {/* Database Node */}
-              <div className="absolute top-[72%] left-[45%] w-6 h-6 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
+              <div className="absolute top-[72%] left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
 
               {/* Alert terminal HUD overlay */}
               <motion.div
@@ -431,7 +431,10 @@ export default function Projects() {
       className="relative w-full lg:h-screen bg-background border-t border-borderDark z-10 flex flex-col justify-between py-10 lg:py-16 overflow-hidden"
     >
       {/* Section Header HUD */}
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-16 flex justify-between items-center z-20">
+      <div
+        data-velocity-skew
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-16 flex justify-between items-center z-20 will-change-transform"
+      >
         <div className="flex items-center gap-2">
           <span className="font-mono text-sm tracking-widest text-mutedGray">03 //</span>
           <span className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold">
@@ -445,13 +448,14 @@ export default function Projects() {
       </div>
 
       {/* Cinematic Horizontal Scroller */}
-      <div 
-        className="w-full overflow-x-auto lg:overflow-hidden scrollbar-none my-6 lg:my-0" 
+      <div
+        data-curtain-reveal
+        className="w-full overflow-x-auto lg:overflow-hidden scrollbar-none snap-x snap-mandatory lg:snap-none my-4 lg:my-0"
         onScroll={handleMobileScroll}
       >
         <div
           ref={trackRef}
-          className="flex flex-row items-center gap-8 lg:gap-20 py-10 lg:py-16 px-6 lg:px-[15vw] relative w-max"
+          className="flex flex-row items-stretch lg:items-center gap-6 sm:gap-8 lg:gap-20 py-8 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-[15vw] relative w-max"
         >
           {/* Top Film Sprocket Line */}
           <div
@@ -469,12 +473,12 @@ export default function Projects() {
             return (
               <div
                 key={project.id}
-                className={`project-card w-[85vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[530px] sm:h-[500px] lg:h-[48vh] flex-shrink-0 flex flex-col lg:flex-row border border-borderDark lg:border-x lg:border-y-0 bg-cardBg relative overflow-hidden snap-center rounded-xl lg:rounded-none transition-all duration-500 ease-out ${accentBorderClass}`}
+                className={`project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] min-h-[480px] h-auto lg:h-[52vh] lg:min-h-[400px] flex-shrink-0 flex flex-col lg:flex-row border border-borderDark lg:border-x lg:border-y-0 bg-cardBg relative overflow-hidden snap-center rounded-xl lg:rounded-none transition-all duration-500 ease-out ${accentBorderClass}`}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
               >
                 {/* Left Side: Custom Animated Graphics Widget */}
-                <div className="w-full h-[38%] lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
+                <div className="w-full min-h-[210px] sm:min-h-[230px] lg:min-h-0 lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
                   {/* Film metadata details */}
                   <div className="absolute top-2.5 left-3 font-mono text-[8px] text-mutedGray/70 tracking-wider z-10 select-none">
                     EXP {project.number} / ISO 400
@@ -487,7 +491,7 @@ export default function Projects() {
                 </div>
 
                 {/* Right Side: Details & Action links */}
-                <div className="w-full h-[62%] lg:w-1/2 lg:h-full p-5 sm:p-6 lg:p-8 flex flex-col justify-between bg-cardBg relative">
+                <div className="w-full flex-grow lg:flex-grow-0 lg:w-1/2 lg:h-full p-5 sm:p-6 lg:p-8 flex flex-col justify-between bg-cardBg relative gap-4">
                   {/* Kodak logo label */}
                   <div className="absolute top-2.5 right-4 font-mono text-[8px] text-mutedGray/50 select-none">
                     KODAK PORTRA 400

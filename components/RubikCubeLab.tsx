@@ -52,7 +52,7 @@ export default function RubikCubeLab() {
   return (
     <section
       id="rubik-lab"
-      className="relative w-full py-20 px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden select-none"
+      className="relative w-full py-16 md:py-20 px-4 sm:px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden select-none"
     >
       {/* Background Watermark */}
       <div className="absolute left-0 top-0 pointer-events-none select-none text-borderDark font-syne font-extrabold text-[12rem] md:text-[18rem] opacity-25 leading-none -translate-y-12 -translate-x-12 uppercase">
@@ -71,7 +71,10 @@ export default function RubikCubeLab() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-syne font-extrabold text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight">
+            <h2
+              data-velocity-skew
+              className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
+            >
               HOBBIES &amp; CRAFT
             </h2>
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
@@ -82,7 +85,10 @@ export default function RubikCubeLab() {
         </div>
 
         {/* 3-Column 3D Models Display */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div
+          data-curtain-reveal
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+        >
           
           {/* Card 1: Photography Camera */}
           <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[360px] overflow-hidden group">
@@ -145,7 +151,7 @@ export default function RubikCubeLab() {
           </div>
 
           {/* Card 3: Rubik's Cube */}
-          <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[360px]">
+          <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[340px] sm:col-span-2 lg:col-span-1">
             <div className="w-full flex justify-between font-mono text-[9px] text-mutedGray uppercase tracking-widest">
               <span>03 // CUBE SOLVING</span>
               <span>3X3_PUZZLE</span>

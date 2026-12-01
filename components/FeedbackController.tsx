@@ -74,25 +74,25 @@ export default function FeedbackController() {
   };
 
   return (
-    <div className="fixed bottom-6 left-[5.75rem] z-50">
+    <div className="fixed bottom-4 left-[4.5rem] sm:bottom-6 sm:left-[5.75rem] z-50">
       <button
         type="button"
         onClick={toggleSound}
         aria-label={soundOn ? "Mute interactive sounds" : "Enable interactive sounds"}
         aria-pressed={soundOn}
         title={soundOn ? "Interactive Sounds: ON" : "Interactive Sounds: MUTED"}
-        className={`flex flex-col items-center justify-center w-16 h-16 bg-background border-2 border-foreground ${
+        className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
           soundOn
             ? "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
             : "shadow-none translate-x-[2px] translate-y-[2px] opacity-75 hover:opacity-100"
         } rounded-none transition-all duration-200 group`}
       >
         {soundOn ? (
-          <Volume2 className="w-5 h-5 text-accent group-hover:scale-105 transition-transform" />
+          <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent group-hover:scale-105 transition-transform" />
         ) : (
-          <VolumeX className="w-5 h-5 text-mutedGray group-hover:text-foreground transition-colors" />
+          <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-mutedGray group-hover:text-foreground transition-colors" />
         )}
-        <span className="font-mono text-[7px] text-mutedGray uppercase tracking-widest mt-1">
+        <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5 sm:mt-1">
           {soundOn ? "SFX ON" : "MUTED"}
         </span>
       </button>

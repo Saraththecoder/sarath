@@ -6,6 +6,8 @@ import PageTransition from "@/components/PageTransition";
 import Chatbot from "@/components/Chatbot";
 import AppearanceSwitcher from "@/components/AppearanceSwitcher";
 import FeedbackController from "@/components/FeedbackController";
+import CustomCursor from "@/components/CustomCursor";
+import ScrollChoreography from "@/components/ScrollChoreography";
 
 export const metadata: Metadata = {
   title: "Sarath Kumar Bhasa | Frontend Developer & UI/UX Designer",
@@ -58,6 +60,9 @@ export default function RootLayout({
 
 
 
+        {/* Difference Crosshair Telemetry Cursor */}
+        <CustomCursor />
+
         {/* Swipe animation on load */}
         <PageTransition />
 
@@ -72,6 +77,7 @@ export default function RootLayout({
 
         {/* Lenis global smooth scroll */}
         <SmoothScroll>
+          <ScrollChoreography />
           {children}
         </SmoothScroll>
       </body>

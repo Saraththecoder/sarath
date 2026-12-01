@@ -198,10 +198,10 @@ export default function Chatbot() {
   return (
     <>
       {/* Floating Toggle Button (Neo-Brutalist Shadow Press) */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
         <motion.button
           onClick={handleToggle}
-          className={`flex flex-col items-center justify-center w-16 h-16 bg-background border-2 border-foreground ${
+          className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
             isOpen 
               ? "shadow-none translate-x-[4px] translate-y-[4px] border-accent animate-none" 
               : "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
@@ -209,7 +209,7 @@ export default function Chatbot() {
           aria-label="Toggle Chatbot"
         >
           {isOpen ? (
-            <X className="w-5 h-5 text-accent" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
           ) : (
             <div className="flex flex-col items-center justify-center">
               <Image
@@ -217,9 +217,9 @@ export default function Chatbot() {
                 alt="AI Chatbot Icon"
                 width={26}
                 height={26}
-                className="object-contain filter group-hover:scale-105 transition-transform"
+                className="w-5 h-5 sm:w-[26px] sm:h-[26px] object-contain filter group-hover:scale-105 transition-transform"
               />
-              <span className="font-mono text-[7px] text-mutedGray uppercase tracking-widest mt-0.5">
+              <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5">
                 AGENT
               </span>
             </div>
@@ -235,7 +235,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-20 md:bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] md:w-[420px] h-[500px] md:h-[550px] max-h-[calc(100vh-7rem)] md:max-h-[calc(100vh-8rem)] bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] z-50 flex flex-col overflow-hidden rounded-none"
+            className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[420px] h-[min(500px,calc(100dvh-6.5rem))] sm:h-[min(550px,calc(100dvh-8rem))] bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] z-50 flex flex-col overflow-hidden rounded-none"
           >
             {/* Retro Moving Scanline Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 bg-[linear-gradient(to_bottom,rgba(255,255,255,0),rgba(255,255,255,0)_50%,rgba(0,230,118,0.02)_50%,rgba(0,230,118,0.02))] bg-[size:100%_4px] opacity-70" />
