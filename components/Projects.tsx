@@ -376,18 +376,17 @@ export default function Projects() {
     }
   };
 
-  // GSAP desktop pin scroll Trigger
+  // GSAP pin scroll trigger across all viewports (desktop, tablet, mobile)
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current || !trackRef.current) return;
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px)", () => {
+    const ctx = gsap.context(() => {
       const getScrollWidth = () => {
-        return trackRef.current ? trackRef.current.scrollWidth - window.innerWidth : 0;
+        if (!trackRef.current) return 0;
+        return Math.max(0, trackRef.current.scrollWidth - window.innerWidth);
       };
 
-      const animation = gsap.to(trackRef.current, {
+      gsap.to(trackRef.current, {
         x: () => -getScrollWidth(),
         ease: "none",
         scrollTrigger: {
@@ -402,38 +401,23 @@ export default function Projects() {
           },
         },
       });
-
-      return () => {
-        animation.scrollTrigger?.kill();
-        animation.kill();
-      };
-    });
+    }, sectionRef);
 
     return () => {
-      mm.revert();
+      ctx.revert();
     };
   }, []);
-
-  // Mobile horizontal swipe progress updates
-  const handleMobileScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.currentTarget;
-    const scrollLeft = target.scrollLeft;
-    const maxScroll = target.scrollWidth - target.clientWidth;
-    if (maxScroll > 0) {
-      setProgress(scrollLeft / maxScroll);
-    }
-  };
 
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="relative w-full lg:h-screen bg-background border-t border-borderDark z-10 flex flex-col justify-between py-10 lg:py-16 overflow-hidden"
+      className="relative w-full h-[100dvh] bg-background border-t border-borderDark z-10 flex flex-col justify-between pt-6 pb-20 sm:py-10 lg:py-14 overflow-hidden"
     >
       {/* Section Header HUD */}
       <div
         data-velocity-skew
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-16 flex justify-between items-center z-20 will-change-transform"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-16 flex justify-between items-center z-20 will-change-transform shrink-0"
       >
         <div className="flex items-center gap-2">
           <span className="font-mono text-sm tracking-widest text-mutedGray">03 //</span>
@@ -441,21 +425,17 @@ export default function Projects() {
             SELECTED WORK
           </span>
         </div>
-        <div className="hidden lg:flex items-center gap-4 text-xs font-mono text-mutedGray">
+        <div className="flex items-center gap-2 sm:gap-4 text-[9px] sm:text-xs font-mono text-mutedGray">
           <span>SCROLL TO RIDE FILM</span>
           <Play className="w-3 h-3 animate-pulse text-accent" />
         </div>
       </div>
 
       {/* Cinematic Horizontal Scroller */}
-      <div
-        data-curtain-reveal
-        className="w-full overflow-x-auto lg:overflow-hidden scrollbar-none snap-x snap-mandatory lg:snap-none my-4 lg:my-0"
-        onScroll={handleMobileScroll}
-      >
+      <div className="w-full overflow-hidden my-2 lg:my-0 flex-grow flex items-center">
         <div
           ref={trackRef}
-          className="flex flex-row items-stretch lg:items-center gap-6 sm:gap-8 lg:gap-20 py-8 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-[15vw] relative w-max"
+          className="flex flex-row items-center gap-6 sm:gap-10 lg:gap-20 py-5 sm:py-8 lg:py-12 px-4 sm:px-8 lg:px-[15vw] relative w-max will-change-transform"
         >
           {/* Top Film Sprocket Line */}
           <div
@@ -473,12 +453,12 @@ export default function Projects() {
             return (
               <div
                 key={project.id}
-                className={`project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] min-h-[480px] h-auto lg:h-[52vh] lg:min-h-[400px] flex-shrink-0 flex flex-col lg:flex-row border border-borderDark lg:border-x lg:border-y-0 bg-cardBg relative overflow-hidden snap-center rounded-xl lg:rounded-none transition-all duration-500 ease-out ${accentBorderClass}`}
+                className={`project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[min(450px,62dvh)] sm:h-[min(470px,60dvh)] lg:h-[52vh] lg:min-h-[380px] flex-shrink-0 flex flex-col lg:flex-row border border-borderDark lg:border-x lg:border-y-0 bg-cardBg relative overflow-hidden rounded-xl lg:rounded-none transition-all duration-500 ease-out ${accentBorderClass}`}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
               >
                 {/* Left Side: Custom Animated Graphics Widget */}
-                <div className="w-full min-h-[210px] sm:min-h-[230px] lg:min-h-0 lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
+                <div className="w-full h-[40%] sm:h-[42%] lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
                   {/* Film metadata details */}
                   <div className="absolute top-2.5 left-3 font-mono text-[8px] text-mutedGray/70 tracking-wider z-10 select-none">
                     EXP {project.number} / ISO 400
@@ -491,7 +471,7 @@ export default function Projects() {
                 </div>
 
                 {/* Right Side: Details & Action links */}
-                <div className="w-full flex-grow lg:flex-grow-0 lg:w-1/2 lg:h-full p-5 sm:p-6 lg:p-8 flex flex-col justify-between bg-cardBg relative gap-4">
+                <div className="w-full h-[60%] sm:h-[58%] lg:w-1/2 lg:h-full p-4 sm:p-6 lg:p-8 flex flex-col justify-between bg-cardBg relative gap-2 overflow-hidden">
                   {/* Kodak logo label */}
                   <div className="absolute top-2.5 right-4 font-mono text-[8px] text-mutedGray/50 select-none">
                     KODAK PORTRA 400
@@ -499,29 +479,29 @@ export default function Projects() {
                   
                   <div>
                     {/* Role / Tech Main category */}
-                    <span className={`font-mono text-[10px] tracking-widest uppercase block mb-2 font-semibold ${accentTextClass}`}>
+                    <span className={`font-mono text-[9px] sm:text-[10px] tracking-widest uppercase block mb-1.5 sm:mb-2 font-semibold ${accentTextClass}`}>
                       {project.tech[0]} SYSTEM
                     </span>
                     
                     {/* Project Title */}
-                    <h3 className="font-syne font-extrabold text-2xl lg:text-3.5xl uppercase tracking-tight text-foreground mb-3 leading-none group-hover:translate-x-1 transition-transform duration-300">
+                    <h3 className="font-syne font-extrabold text-xl sm:text-2xl lg:text-3.5xl uppercase tracking-tight text-foreground mb-2 sm:mb-3 leading-none group-hover:translate-x-1 transition-transform duration-300">
                       {project.name}
                     </h3>
                     
                     {/* Description text */}
-                    <p className="font-mono text-xs text-mutedGray uppercase tracking-wider leading-relaxed mb-4 max-w-md line-clamp-3 lg:line-clamp-none">
+                    <p className="font-mono text-[10px] sm:text-xs text-mutedGray uppercase tracking-wider leading-relaxed mb-2 sm:mb-4 max-w-md line-clamp-3 lg:line-clamp-none">
                       {project.description}
                     </p>
                   </div>
 
                   {/* Badges + Link CTA */}
-                  <div className="space-y-4">
+                  <div className="space-y-2.5 sm:space-y-4">
                     {/* Tech tag list */}
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5">
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className={`px-2 py-0.5 font-mono text-[8px] uppercase tracking-wider border rounded-sm font-medium transition-colors duration-300 ${accentBgClass}`}
+                          className={`px-1.5 sm:px-2 py-0.5 font-mono text-[7px] sm:text-[8px] uppercase tracking-wider border rounded-sm font-medium transition-colors duration-300 ${accentBgClass}`}
                         >
                           {t}
                         </span>
@@ -529,7 +509,7 @@ export default function Projects() {
                     </div>
 
                     {/* Footer Row */}
-                    <div className="flex items-center justify-between border-t border-borderDark/40 pt-4">
+                    <div className="flex items-center justify-between border-t border-borderDark/40 pt-2.5 sm:pt-4">
                       <span className="font-mono text-[10px] text-mutedGray/80">REEL FRAME {project.number}</span>
                       
                       <MagneticButton>

@@ -215,11 +215,11 @@ export default function Chatbot() {
               <Image
                 src="/chatbot.png"
                 alt="AI Chatbot Icon"
-                width={26}
-                height={26}
-                className="w-5 h-5 sm:w-[26px] sm:h-[26px] object-contain filter group-hover:scale-105 transition-transform"
+                width={20}
+                height={20}
+                className="w-4 h-4 sm:w-5 sm:h-5 object-contain filter group-hover:scale-105 transition-transform"
               />
-              <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5">
+              <span className="font-mono text-[6px] sm:text-[7px] leading-none text-mutedGray uppercase tracking-widest mt-1">
                 AGENT
               </span>
             </div>

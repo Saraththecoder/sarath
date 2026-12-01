@@ -84,17 +84,19 @@ export default function FeedbackController() {
         className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
           soundOn
             ? "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
-            : "shadow-none translate-x-[2px] translate-y-[2px] opacity-75 hover:opacity-100"
+            : "shadow-none opacity-75 hover:opacity-100"
         } rounded-none transition-all duration-200 group`}
       >
-        {soundOn ? (
-          <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent group-hover:scale-105 transition-transform" />
-        ) : (
-          <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-mutedGray group-hover:text-foreground transition-colors" />
-        )}
-        <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5 sm:mt-1">
-          {soundOn ? "SFX ON" : "MUTED"}
-        </span>
+        <div className="flex flex-col items-center justify-center">
+          {soundOn ? (
+            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent group-hover:scale-105 transition-transform" />
+          ) : (
+            <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-mutedGray group-hover:text-foreground transition-colors" />
+          )}
+          <span className="font-mono text-[6px] sm:text-[7px] leading-none text-mutedGray uppercase tracking-widest mt-1">
+            {soundOn ? "SFX" : "MUTE"}
+          </span>
+        </div>
       </button>
     </div>
   );

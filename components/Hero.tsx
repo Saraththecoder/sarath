@@ -310,7 +310,7 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative w-full min-h-[100dvh] flex flex-col justify-between items-start px-4 sm:px-6 md:px-16 py-8 sm:py-12 select-none overflow-hidden"
+      className="relative w-full min-h-[100dvh] flex flex-col justify-between items-start px-4 sm:px-6 md:px-16 pt-8 pb-20 sm:py-12 select-none overflow-hidden"
     >
       {/* Three.js interactive canvas in the background */}
       <canvas
@@ -347,21 +347,21 @@ export default function Hero() {
         </div>
 
         {/* CTAs */}
-        <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <div ref={ctaRef} className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
           <a
             href="#projects"
-            className="flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accentFg font-mono text-sm uppercase tracking-wider font-semibold border border-accent hover:bg-transparent hover:text-accent transition-colors duration-300 group"
+            className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3.5 sm:py-4 bg-accent text-accentFg font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold border border-accent hover:bg-transparent hover:text-accent transition-colors duration-300 group whitespace-nowrap"
           >
-            View Work
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            <span>View Work</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
           <a
             href="/Sarath Kumar Bhasa.docx"
             target="_blank"
-            className="flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-foreground font-mono text-sm uppercase tracking-wider border border-borderDark hover:border-accent hover:text-accent transition-colors duration-300"
+            className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3.5 sm:py-4 bg-transparent text-foreground font-mono text-xs sm:text-sm uppercase tracking-wider border border-borderDark hover:border-accent hover:text-accent transition-colors duration-300 whitespace-nowrap"
           >
-            Download CV
-            <FileText className="w-4 h-4" />
+            <span>Download CV</span>
+            <FileText className="w-4 h-4 shrink-0" />
           </a>
         </div>
       </div>
@@ -375,12 +375,12 @@ export default function Hero() {
         {/* Animated scrolling indicator */}
         <a
           href="#about"
-          className="flex flex-col items-center gap-4 group cursor-pointer mx-auto md:mx-0"
+          className="flex flex-col items-center gap-3 sm:gap-4 group cursor-pointer mx-auto md:mx-0"
         >
           <span className="mono-label group-hover:text-accent transition-colors">
             Scroll down
           </span>
-          <div className="w-[1px] h-16 bg-borderDark relative overflow-hidden">
+          <div className="w-[1px] h-10 sm:h-16 bg-borderDark relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1/2 bg-accent animate-pulse rounded-full" style={{
               animation: 'scrollIndicator 2s cubic-bezier(0.76, 0, 0.24, 1) infinite'
             }} />

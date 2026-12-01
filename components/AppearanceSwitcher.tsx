@@ -157,12 +157,12 @@ export default function AppearanceSwitcher() {
           ) : (
             <div className="flex flex-col items-center justify-center">
               <span
-                className="w-4 h-4 sm:w-6 sm:h-6 border border-foreground/40 block group-hover:scale-105 transition-transform"
+                className="w-4 h-4 sm:w-5 sm:h-5 border border-foreground/40 block group-hover:scale-105 transition-transform"
                 style={{
                   background: `linear-gradient(135deg, ${triggerSwatch[0]} 33.3%, ${triggerSwatch[1]} 33.3%, ${triggerSwatch[1]} 66.6%, ${triggerSwatch[2]} 66.6%)`,
                 }}
               />
-              <span className="font-mono text-[6px] sm:text-[7px] text-mutedGray uppercase tracking-widest mt-0.5 sm:mt-1">
+              <span className="font-mono text-[6px] sm:text-[7px] leading-none text-mutedGray uppercase tracking-widest mt-1">
                 THEME
               </span>
             </div>
