@@ -267,43 +267,74 @@ export default function Hero() {
     };
   }, []);
 
-  // GSAP staggered loading reveal
+  // GSAP staggered loading reveal coordinated with SplashScreen exit
   useEffect(() => {
+    let hasPlayed = false;
+    let fallbackTimer: number | undefined;
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-      // Delay to align with PageTransition fadeout
-      tl.delay(0.8);
-
-      tl.fromTo(
-        [titleLine1Ref.current, titleLine2Ref.current],
-        { y: 150, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2, stagger: 0.15 }
-      );
-
-      tl.fromTo(
-        subtitleRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        "-=0.6"
-      );
-
-      tl.fromTo(
-        ctaRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        "-=0.5"
-      );
-
-      tl.fromTo(
-        scrollRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 1.2 },
-        "-=0.4"
-      );
+      gsap.set([titleLine1Ref.current, titleLine2Ref.current], { y: 150, opacity: 0 });
+      gsap.set(subtitleRef.current, { y: 30, opacity: 0 });
+      gsap.set(ctaRef.current, { y: 20, opacity: 0 });
+      gsap.set(scrollRef.current, { opacity: 0 });
     }, containerRef);
 
-    return () => ctx.revert();
+    const playReveal = (delaySec = 0.12) => {
+      if (hasPlayed) return;
+      hasPlayed = true;
+      if (fallbackTimer !== undefined) {
+        window.clearTimeout(fallbackTimer);
+      }
+
+      ctx.add(() => {
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: delaySec });
+
+        tl.to([titleLine1Ref.current, titleLine2Ref.current], {
+          y: 0,
+          opacity: 1,
+          duration: 1.2,
+          stagger: 0.15,
+        });
+
+        tl.to(
+          subtitleRef.current,
+          { y: 0, opacity: 1, duration: 0.8 },
+          "-=0.6"
+        );
+
+        tl.to(
+          ctaRef.current,
+          { y: 0, opacity: 1, duration: 0.8 },
+          "-=0.5"
+        );
+
+        tl.to(
+          scrollRef.current,
+          { opacity: 1, duration: 1.2 },
+          "-=0.4"
+        );
+      });
+    };
+
+    const splashDone = (window as Window & { __portfolioSplashDone?: boolean }).__portfolioSplashDone;
+    if (splashDone) {
+      playReveal(0.05);
+    } else {
+      const onSplashExit = () => playReveal(0.15);
+      window.addEventListener("portfolio-splash-exiting", onSplashExit, { once: true });
+      fallbackTimer = window.setTimeout(() => playReveal(0.05), 4500);
+
+      return () => {
+        window.removeEventListener("portfolio-splash-exiting", onSplashExit);
+        if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+        ctx.revert();
+      };
+    }
+
+    return () => {
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+      ctx.revert();
+    };
   }, []);
 
   return (

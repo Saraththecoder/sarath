@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
-import PageTransition from "@/components/PageTransition";
+import SplashScreen from "@/components/SplashScreen";
 import Chatbot from "@/components/Chatbot";
 import AppearanceSwitcher from "@/components/AppearanceSwitcher";
 import FeedbackController from "@/components/FeedbackController";
@@ -44,7 +44,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600;700&family=Noto+Sans+Tamil:wght@600;700&family=Noto+Sans+Telugu:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var raw=localStorage.getItem("portfolio-theme-vars");if(!raw)return;var vars=JSON.parse(raw);var r=document.documentElement;for(var k in vars){if(k==="colorScheme"){r.style.colorScheme=vars[k];}else{r.style.setProperty(k,vars[k]);}}}catch(e){}})();`,
@@ -63,8 +63,8 @@ export default function RootLayout({
         {/* Difference Crosshair Telemetry Cursor */}
         <CustomCursor />
 
-        {/* Swipe animation on load */}
-        <PageTransition />
+        {/* Multilingual splash screen on load */}
+        <SplashScreen />
 
         {/* Appearance Theme Switcher */}
         <AppearanceSwitcher />
