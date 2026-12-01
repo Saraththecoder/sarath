@@ -44,7 +44,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Tiro+Devanagari+Hindi&family=Tiro+Tamil&family=Tiro+Telugu&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400&family=JetBrains+Mono:wght@400;500;600&family=Kavivanar&family=Outfit:wght@300;400;500;600;700;800&family=Sacramento&family=Sree+Krushnadevaraya&display=swap" rel="stylesheet" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var raw=localStorage.getItem("portfolio-theme-vars");if(!raw)return;var vars=JSON.parse(raw);var r=document.documentElement;for(var k in vars){if(k==="colorScheme"){r.style.colorScheme=vars[k];}else{r.style.setProperty(k,vars[k]);}}}catch(e){}})();`,

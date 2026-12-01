@@ -322,7 +322,7 @@ export default function Hero() {
     } else {
       const onSplashExit = () => playReveal(0.15);
       window.addEventListener("portfolio-splash-exiting", onSplashExit, { once: true });
-      fallbackTimer = window.setTimeout(() => playReveal(0.05), 4500);
+      fallbackTimer = window.setTimeout(() => playReveal(0.05), 6400);
 
       return () => {
         window.removeEventListener("portfolio-splash-exiting", onSplashExit);
