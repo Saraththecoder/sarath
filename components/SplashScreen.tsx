@@ -8,6 +8,9 @@ interface Greeting {
   text: string;
   lang: string;
   fontFamily: string;
+  fontWeight: number;
+  fontStyle?: "normal" | "italic";
+  letterSpacing?: string;
   durationMs: number;
 }
 
@@ -15,25 +18,37 @@ const GREETINGS: Greeting[] = [
   {
     text: "Hello",
     lang: "en",
-    fontFamily: "Outfit, sans-serif",
+    fontFamily: "'Cormorant Garamond', Georgia, serif",
+    fontWeight: 500,
+    fontStyle: "italic",
+    letterSpacing: "-0.02em",
     durationMs: 850,
   },
   {
     text: "నమస్కారం",
     lang: "te",
-    fontFamily: "'Noto Sans Telugu', Outfit, sans-serif",
+    fontFamily: "'Tiro Telugu', serif",
+    fontWeight: 400,
+    fontStyle: "normal",
+    letterSpacing: "0em",
     durationMs: 950,
   },
   {
     text: "வணக்கம்",
     lang: "ta",
-    fontFamily: "'Noto Sans Tamil', Outfit, sans-serif",
+    fontFamily: "'Tiro Tamil', serif",
+    fontWeight: 400,
+    fontStyle: "normal",
+    letterSpacing: "0em",
     durationMs: 950,
   },
   {
     text: "नमस्ते",
     lang: "hi",
-    fontFamily: "'Noto Sans Devanagari', Outfit, sans-serif",
+    fontFamily: "'Tiro Devanagari Hindi', serif",
+    fontWeight: 400,
+    fontStyle: "normal",
+    letterSpacing: "0em",
     durationMs: 1050,
   },
 ];
@@ -124,12 +139,17 @@ export default function SplashScreen() {
       style={{ willChange: "transform, opacity" }}
     >
       {reducedMotion ? (
-        <p className="text-2xl sm:text-4xl font-bold tracking-tight text-center flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <p className="text-3xl sm:text-5xl text-center flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {GREETINGS.map((item) => (
             <span
               key={item.lang}
               lang={item.lang}
-              style={{ fontFamily: item.fontFamily }}
+              style={{
+                fontFamily: item.fontFamily,
+                fontWeight: item.fontWeight,
+                fontStyle: item.fontStyle ?? "normal",
+                letterSpacing: item.letterSpacing ?? "0em",
+              }}
             >
               {item.text}
             </span>
@@ -140,7 +160,12 @@ export default function SplashScreen() {
           <motion.h2
             key={current.lang}
             lang={current.lang}
-            style={{ fontFamily: current.fontFamily }}
+            style={{
+              fontFamily: current.fontFamily,
+              fontWeight: current.fontWeight,
+              fontStyle: current.fontStyle ?? "normal",
+              letterSpacing: current.letterSpacing ?? "0em",
+            }}
             initial={{ opacity: 0, y: 24 }}
             animate={{
               opacity: 1,
@@ -152,7 +177,7 @@ export default function SplashScreen() {
               y: -16,
               transition: { duration: 0.16, ease: [0.7, 0, 0.84, 0] },
             }}
-            className="text-[clamp(2.75rem,11vw,7.5rem)] font-bold tracking-tight leading-[1.28] py-2 text-center text-foreground"
+            className="text-[clamp(3.25rem,12vw,8.5rem)] leading-[1.28] py-2 text-center text-foreground"
           >
             {current.text}
           </motion.h2>
