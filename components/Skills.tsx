@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Award, CheckCircle, Monitor, Cpu, Database, Palette, Cloud } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { certificationsData } from "@/lib/data";
+import { playFeedback } from "@/lib/feedback";
 
 // Proficiency percentages for skill bars
 const PROFICIENCY: Record<string, number> = {
@@ -60,7 +61,7 @@ const ORBITS: Orbit[] = [
     radius: 168,
     duration: 48,
     startAngle: 100,
-    color: "#FFD600",
+    color: "#F59E0B",
     description: "Data persistence, NoSQL document stores, and auth services.",
   },
   {
@@ -115,6 +116,7 @@ export default function Skills() {
   const isPaused = selectedOrbit !== null;
 
   const handlePlanetClick = (id: string) => {
+    playFeedback("switch");
     setSelectedOrbit((prev) => (prev === id ? null : id));
   };
 
@@ -178,7 +180,7 @@ export default function Skills() {
                   top: CENTER - 110,
                   left: CENTER - 110,
                   background:
-                    "radial-gradient(circle, rgba(229,9,20,0.1) 0%, rgba(229,9,20,0.02) 50%, transparent 70%)",
+                    "radial-gradient(circle, rgb(var(--accent-rgb) / 0.14) 0%, rgb(var(--accent-rgb) / 0.03) 50%, transparent 70%)",
                 }}
               />
 
@@ -196,10 +198,10 @@ export default function Skills() {
                       selectedOrbit === orbit.id ? "solid" : "dashed"
                     } ${
                       selectedOrbit === orbit.id
-                        ? `${orbit.color}50`
+                        ? `${orbit.color}65`
                         : hoveredOrbit === orbit.id
-                        ? `${orbit.color}30`
-                        : "rgba(30,30,36,0.35)"
+                        ? `${orbit.color}40`
+                        : "rgb(var(--border-dark-rgb) / 0.85)"
                     }`,
                   }}
                 />
@@ -240,13 +242,13 @@ export default function Skills() {
                 {/* Sun body */}
                 <div
                   className="w-16 h-16 rounded-full border-2 border-accent/50 flex flex-col items-center justify-center relative overflow-hidden"
-                  style={{ backgroundColor: "#0a0a0d" }}
+                  style={{ backgroundColor: "var(--card-bg)" }}
                 >
                   <div
                     className="absolute inset-0 rounded-full"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(229,9,20,0.2) 0%, transparent 70%)",
+                        "radial-gradient(circle, rgb(var(--accent-rgb) / 0.2) 0%, transparent 70%)",
                     }}
                   />
                   <span className="font-syne font-extrabold text-accent text-xs tracking-wider relative z-10">
@@ -349,14 +351,14 @@ export default function Skills() {
                                 isActive
                                   ? orbit.color
                                   : isDimmed
-                                  ? "#151518"
-                                  : "#1e1e24"
+                                  ? "rgb(var(--border-dark-rgb) / 0.5)"
+                                  : "var(--border-dark)"
                               }`,
-                              backgroundColor: "#08080a",
+                              backgroundColor: "var(--background)",
                               boxShadow: isActive
                                 ? `0 0 16px ${orbit.color}35, 0 0 32px ${orbit.color}15`
                                 : "none",
-                              opacity: isDimmed ? 0.3 : 1,
+                              opacity: isDimmed ? 0.35 : 1,
                             }}
                           >
                             {/* Inner glow */}
@@ -374,7 +376,7 @@ export default function Skills() {
                               style={{
                                 width: isActive ? 18 : 13,
                                 height: isActive ? 18 : 13,
-                                color: isDimmed ? "#3f3f46" : orbit.color,
+                                color: isDimmed ? "var(--muted-gray)" : orbit.color,
                                 filter: isActive ? `drop-shadow(0 0 4px ${orbit.color}80)` : "none",
                               }}
                             />
@@ -390,10 +392,10 @@ export default function Skills() {
                               transform: "translateX(-50%)",
                               fontSize: 7,
                               color: isActive
-                                ? "#ffffff"
+                                ? "var(--foreground)"
                                 : isDimmed
-                                ? "#27272a"
-                                : "#71717a",
+                                ? "rgb(var(--muted-gray-rgb) / 0.35)"
+                                : "var(--muted-gray)",
                               fontWeight: isActive ? 700 : 500,
                             }}
                           >
@@ -431,7 +433,7 @@ export default function Skills() {
                   <div className="relative w-24 h-24 flex items-center justify-center">
                     <div className="absolute w-24 h-24 rounded-full border border-dashed border-borderDark/50" style={{ animation: "orbit-spin 12s linear infinite" }} />
                     <div className="absolute w-16 h-16 rounded-full border border-dashed border-borderDark/30" style={{ animation: "orbit-spin 8s linear infinite reverse" }} />
-                    <div className="w-8 h-8 rounded-full border border-accent/30 flex items-center justify-center" style={{ background: "radial-gradient(circle, rgba(229,9,20,0.12) 0%, transparent 70%)" }}>
+                    <div className="w-8 h-8 rounded-full border border-accent/30 flex items-center justify-center" style={{ background: "radial-gradient(circle, rgb(var(--accent-rgb) / 0.14) 0%, transparent 70%)" }}>
                       <span className="font-syne font-extrabold text-accent text-[8px]">DEV</span>
                     </div>
                   </div>
@@ -618,8 +620,8 @@ export default function Skills() {
                 className="block"
               >
                 <motion.div
-                  whileHover={{ x: 6, borderColor: "#E50914" }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between border border-borderDark bg-cardBg/40 p-6 hover:bg-cardBg relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(229,9,20,0.03)] cursor-pointer"
+                  whileHover={{ x: 6, borderColor: "var(--accent)" }}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between border border-borderDark bg-cardBg/40 p-6 hover:bg-cardBg relative group transition-all duration-300 hover:shadow-[0_0_20px_rgb(var(--accent-rgb)/0.08)] cursor-pointer"
                 >
                   {/* Left accent bar */}
                   <div className="absolute top-0 bottom-0 left-0 w-[2px] h-0 bg-accent transition-all duration-300 group-hover:h-full" />

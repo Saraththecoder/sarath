@@ -9,12 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        accent: "var(--accent)",
-        cardBg: "var(--card-bg)",
-        borderDark: "var(--border-dark)",
-        mutedGray: "var(--muted-gray)",
+        background: "rgb(var(--background-rgb) / <alpha-value>)",
+        foreground: "rgb(var(--foreground-rgb) / <alpha-value>)",
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
+        accentFg: "rgb(var(--accent-fg-rgb) / <alpha-value>)",
+        cardBg: "rgb(var(--card-bg-rgb) / <alpha-value>)",
+        cardElevated: "rgb(var(--card-elevated-rgb) / <alpha-value>)",
+        borderDark: "rgb(var(--border-dark-rgb) / <alpha-value>)",
+        mutedGray: "rgb(var(--muted-gray-rgb) / <alpha-value>)",
       },
       fontFamily: {
         syne: ["Outfit", "sans-serif"],

@@ -25,10 +25,10 @@ export default function Marquee() {
         {repeatedItems.map((item, idx) => (
           <span
             key={idx}
-            className="font-syne font-extrabold text-background text-xl md:text-3xl tracking-tight mx-4 flex items-center gap-8"
+            className="font-syne font-extrabold text-accentFg text-xl md:text-3xl tracking-tight mx-4 flex items-center gap-8"
           >
             {item}
-            <span className="text-background/40 font-mono text-base md:text-xl">&bull;</span>
+            <span className="text-accentFg/50 font-mono text-base md:text-xl">&bull;</span>
           </span>
         ))}
       </div>

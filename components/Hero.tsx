@@ -96,7 +96,7 @@ export default function Hero() {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
-      // Draw custom circles for particles
+      // Draw custom circles for particles (white sprite tinted dynamically by material.color)
       const canvasSprite = document.createElement("canvas");
       canvasSprite.width = 16;
       canvasSprite.height = 16;
@@ -104,19 +104,27 @@ export default function Hero() {
       if (ctxSprite) {
         ctxSprite.beginPath();
         ctxSprite.arc(8, 8, 5, 0, Math.PI * 2);
-        ctxSprite.fillStyle = "#E50914";
+        ctxSprite.fillStyle = "#FFFFFF";
         ctxSprite.fill();
       }
       const texture = new THREE.CanvasTexture(canvasSprite);
 
+      const getAccentColor = () =>
+        getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#E50914";
+
       const material = new THREE.PointsMaterial({
-        color: 0xffffff,
+        color: getAccentColor(),
         size: 8,
         map: texture,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.4,
         depthWrite: false,
       });
+
+      const onThemeChange = () => {
+        material.color.set(getAccentColor());
+      };
+      window.addEventListener("portfolio-theme-change", onThemeChange);
 
       particles = new THREE.Points(geometry, material);
       scene.add(particles);
@@ -235,6 +243,7 @@ export default function Hero() {
       return () => {
         window.removeEventListener("mousemove", onMouseMove);
         window.removeEventListener("resize", onResize);
+        window.removeEventListener("portfolio-theme-change", onThemeChange);
         if (canvas) canvas.removeEventListener("mouseleave", onMouseLeave);
         cancelAnimationFrame(animationId);
         renderer.dispose();
@@ -331,7 +340,7 @@ export default function Hero() {
         <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
           <a
             href="#projects"
-            className="flex items-center justify-center gap-2 px-8 py-4 bg-accent text-background font-mono text-sm uppercase tracking-wider font-semibold border border-accent hover:bg-transparent hover:text-accent transition-colors duration-300 group"
+            className="flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accentFg font-mono text-sm uppercase tracking-wider font-semibold border border-accent hover:bg-transparent hover:text-accent transition-colors duration-300 group"
           >
             View Work
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight, Terminal } from "lucide-react";
 import Image from "next/image";
+import { playFeedback } from "@/lib/feedback";
 
 interface Message {
   id: string;
@@ -143,6 +144,8 @@ export default function Chatbot() {
     const trimmed = textToSend.trim();
     if (!trimmed) return;
 
+    playFeedback("send");
+
     // Append User Message in original casing
     const userMsg: Message = {
       id: `user-${Date.now()}`,
@@ -180,6 +183,7 @@ export default function Chatbot() {
   };
 
   const handleToggle = () => {
+    playFeedback("switch");
     if (isOpen) {
       setIsOpen(false);
       setShowVideo(false);
@@ -231,19 +235,19 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-20 md:bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] md:w-[420px] h-[500px] md:h-[550px] max-h-[calc(100vh-7rem)] md:max-h-[calc(100vh-8rem)] bg-[#09090b] border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] z-50 flex flex-col overflow-hidden rounded-none"
+            className="fixed bottom-20 md:bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] md:w-[420px] h-[500px] md:h-[550px] max-h-[calc(100vh-7rem)] md:max-h-[calc(100vh-8rem)] bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] z-50 flex flex-col overflow-hidden rounded-none"
           >
             {/* Retro Moving Scanline Overlay */}
             <div className="absolute inset-0 pointer-events-none z-20 bg-[linear-gradient(to_bottom,rgba(255,255,255,0),rgba(255,255,255,0)_50%,rgba(0,230,118,0.02)_50%,rgba(0,230,118,0.02))] bg-[size:100%_4px] opacity-70" />
 
             {showVideo ? (
               /* Custom Intro Video Player overlay */
-              <div className="relative w-full h-full bg-black flex flex-col justify-between p-4 md:p-6 z-10">
+              <div className="relative w-full h-full bg-background flex flex-col justify-between p-4 md:p-6 z-10">
                 {/* Tech crosses */}
-                <span className="absolute top-1.5 left-2 font-mono text-[9px] text-[#1e1e24] select-none pointer-events-none">+</span>
-                <span className="absolute top-1.5 right-2 font-mono text-[9px] text-[#1e1e24] select-none pointer-events-none">+</span>
-                <span className="absolute bottom-1.5 left-2 font-mono text-[9px] text-[#1e1e24] select-none pointer-events-none">+</span>
-                <span className="absolute bottom-1.5 right-2 font-mono text-[9px] text-[#1e1e24] select-none pointer-events-none">+</span>
+                <span className="absolute top-1.5 left-2 font-mono text-[9px] text-borderDark select-none pointer-events-none">+</span>
+                <span className="absolute top-1.5 right-2 font-mono text-[9px] text-borderDark select-none pointer-events-none">+</span>
+                <span className="absolute bottom-1.5 left-2 font-mono text-[9px] text-borderDark select-none pointer-events-none">+</span>
+                <span className="absolute bottom-1.5 right-2 font-mono text-[9px] text-borderDark select-none pointer-events-none">+</span>
 
                 <div className="flex justify-between items-center font-mono text-[9px] text-accent tracking-widest uppercase">
                   <span>[SYS_INT_PLAYBACK]</span>
@@ -266,7 +270,7 @@ export default function Chatbot() {
                 <div className="flex gap-4">
                   <button
                     onClick={() => setShowVideo(false)}
-                    className="px-4 py-2.5 border-2 border-foreground bg-accent text-background font-mono text-xs uppercase tracking-widest font-black transition-all hover:bg-transparent hover:text-accent w-full text-center"
+                    className="px-4 py-2.5 border-2 border-foreground bg-accent text-accentFg font-mono text-xs uppercase tracking-widest font-black transition-all hover:bg-transparent hover:text-accent w-full text-center"
                   >
                     [ Skip Playback ]
                   </button>
@@ -276,8 +280,8 @@ export default function Chatbot() {
               /* Standard Code Editor Console Chat Mode */
               <>
                 {/* Folder Tab Header */}
-                <div className="flex flex-col bg-[#121217] border-b-2 border-foreground shrink-0 z-10">
-                  <div className="flex justify-between items-center px-4 py-3 bg-[#0a0a0d]">
+                <div className="flex flex-col bg-cardElevated border-b-2 border-foreground shrink-0 z-10">
+                  <div className="flex justify-between items-center px-4 py-3 bg-cardBg">
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 border border-borderDark bg-background flex items-center justify-center relative overflow-hidden">
                         <Image
@@ -302,26 +306,26 @@ export default function Chatbot() {
                   
                   {/* Asymmetrical Tab */}
                   <div className="flex">
-                    <div className="bg-[#09090b] text-accent font-mono text-[8px] font-black uppercase px-4 py-1.5 border-r-2 border-t border-foreground tracking-widest">
+                    <div className="bg-background text-accent font-mono text-[8px] font-black uppercase px-4 py-1.5 border-r-2 border-t border-foreground tracking-widest">
                       CONSOLE_LOG.js
                     </div>
-                    <div className="flex-grow border-t border-foreground bg-[#121217]" />
+                    <div className="flex-grow border-t border-foreground bg-cardElevated" />
                   </div>
                 </div>
 
                 {/* Messages Body (Code Editor Layout with Line Numbers) */}
-                <div className="flex-grow overflow-y-auto p-5 flex flex-col gap-6 bg-[#09090b] scrollbar-thin z-10">
+                <div className="flex-grow overflow-y-auto p-5 flex flex-col gap-6 bg-background scrollbar-thin z-10">
                   {messages.map((msg, index) => (
                     <div key={msg.id} className="flex items-start gap-4 w-full">
                       {/* Editor Line Numbers */}
-                      <span className="font-mono text-[9px] text-[#2c2c3e] select-none mt-1 shrink-0 w-4 text-right">
+                      <span className="font-mono text-[9px] text-mutedGray/40 select-none mt-1 shrink-0 w-4 text-right">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       
                       <div className="flex-grow flex flex-col">
                         <div className="flex items-center gap-1.5 mb-1 font-mono text-[8px] tracking-widest text-mutedGray uppercase">
                           {msg.sender === "user" ? (
-                            <span className="text-[#a1a1aa]">&gt; USER INPUT</span>
+                            <span className="text-mutedGray">&gt; USER INPUT</span>
                           ) : (
                             <span className="text-accent flex items-center gap-1">
                               <Terminal className="w-2.5 h-2.5" />
@@ -335,9 +339,9 @@ export default function Chatbot() {
                             {msg.text}
                           </div>
                         ) : (
-                          <div className="font-mono text-[11px] leading-relaxed text-[#c8c8d5] whitespace-pre-line tracking-wide border border-borderDark bg-[#0e0e12] p-3 shadow-md relative">
+                          <div className="font-mono text-[11px] leading-relaxed text-foreground/90 whitespace-pre-line tracking-wide border border-borderDark bg-cardBg p-3 shadow-md relative">
                             {/* Brackets indicator */}
-                            <div className="absolute top-1 right-2 text-[8px] text-accent/20 select-none">OBJ</div>
+                            <div className="absolute top-1 right-2 text-[8px] text-accent/30 select-none">OBJ</div>
                             {msg.text}
                           </div>
                         )}
@@ -348,7 +352,7 @@ export default function Chatbot() {
                   {/* Bot Typing Indicator */}
                   {isTyping && (
                     <div className="flex items-start gap-4 w-full">
-                      <span className="font-mono text-[9px] text-[#2c2c3e] select-none mt-1 shrink-0 w-4 text-right">
+                      <span className="font-mono text-[9px] text-mutedGray/40 select-none mt-1 shrink-0 w-4 text-right">
                         {String(messages.length + 1).padStart(2, "0")}
                       </span>
                       <div className="flex-grow flex flex-col">
@@ -356,7 +360,7 @@ export default function Chatbot() {
                           <Terminal className="w-2.5 h-2.5" />
                           FETCHING_SYS_DATA
                         </div>
-                        <div className="font-mono text-xs text-accent flex items-center gap-1 border border-borderDark bg-[#0e0e12] w-max p-2 px-3">
+                        <div className="font-mono text-xs text-accent flex items-center gap-1 border border-borderDark bg-cardBg w-max p-2 px-3">
                           <span className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                           <span className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                           <span className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
@@ -368,13 +372,13 @@ export default function Chatbot() {
                 </div>
 
                 {/* Quick Suggestions Chips (Arcade syntax brackets) */}
-                <div className="px-4 py-3 bg-[#0d0d12] border-t-2 border-foreground flex flex-wrap gap-2 justify-center shrink-0 z-10">
+                <div className="px-4 py-3 bg-cardElevated border-t-2 border-foreground flex flex-wrap gap-2 justify-center shrink-0 z-10">
                   {suggestions.map((sug) => (
                     <button
                       key={sug}
                       onClick={() => selectSuggestion(sug)}
                       disabled={isTyping}
-                      className="px-2.5 py-1.5 border border-borderDark hover:border-accent hover:text-accent text-[9px] font-mono bg-[#09090b] transition-all duration-300 disabled:opacity-40 disabled:pointer-events-none uppercase"
+                      className="px-2.5 py-1.5 border border-borderDark hover:border-accent hover:text-accent text-[9px] font-mono bg-background text-foreground transition-all duration-300 disabled:opacity-40 disabled:pointer-events-none uppercase"
                     >
                       [{sug.toLowerCase()}.js]
                     </button>
@@ -382,7 +386,7 @@ export default function Chatbot() {
                 </div>
 
                 {/* Input Bar */}
-                <div className="bg-[#0e0e12] border-t-2 border-foreground px-4 py-3.5 flex items-center gap-2 shrink-0 z-10">
+                <div className="bg-cardBg border-t-2 border-foreground px-4 py-3.5 flex items-center gap-2 shrink-0 z-10">
                   <span className="font-mono text-xs text-accent font-bold shrink-0">&gt;_</span>
                   <input
                     ref={inputRef}
@@ -391,7 +395,7 @@ export default function Chatbot() {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     disabled={isTyping}
-                    className="w-full bg-transparent border-none outline-none font-mono text-xs text-neutral-200 placeholder-neutral-700 disabled:opacity-50"
+                    className="w-full bg-transparent border-none outline-none font-mono text-xs text-foreground placeholder-mutedGray/40 disabled:opacity-50"
                     placeholder="Submit query logs..."
                     autoComplete="off"
                     autoCorrect="off"

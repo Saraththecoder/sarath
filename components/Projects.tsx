@@ -89,16 +89,16 @@ const projectAccentTexts = {
 } as const;
 
 const projectAccentBgs = {
-  "aits-canteen": "bg-red-500/10 border-red-500/20 text-red-400",
-  "fitstreak": "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
-  "mantra": "bg-violet-500/10 border-violet-500/20 text-violet-400",
-  "fraudshield-ai": "bg-blue-500/10 border-blue-500/20 text-blue-400",
-  "sakhi": "bg-pink-500/10 border-pink-500/20 text-pink-400",
+  "aits-canteen": "bg-red-500/10 border-red-500/25 text-red-500",
+  "fitstreak": "bg-emerald-500/10 border-emerald-500/25 text-emerald-500",
+  "mantra": "bg-violet-500/10 border-violet-500/25 text-violet-500",
+  "fraudshield-ai": "bg-blue-500/10 border-blue-500/25 text-blue-500",
+  "sakhi": "bg-pink-500/10 border-pink-500/25 text-pink-500",
 } as const;
 
 // Sprocket pattern configuration (35mm film edge sprockets)
 const sprocketStyle = {
-  backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='12' viewBox='0 0 24 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='6' y='2' width='12' height='8' rx='1.5' fill='%231E1E24'/%3E%3C/svg%3E")`,
+  backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='12' viewBox='0 0 24 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='6' y='2' width='12' height='8' rx='1.5' fill='%23808080' fill-opacity='0.3'/%3E%3C/svg%3E")`,
   backgroundRepeat: "repeat-x",
   backgroundSize: "24px 12px",
 };
@@ -114,7 +114,7 @@ export default function Projects() {
     switch (id) {
       case "aits-canteen":
         return (
-          <div className="relative w-full h-full flex flex-col justify-center items-center p-6 bg-zinc-950/80">
+          <div className="relative w-full h-full flex flex-col justify-center items-center p-6 bg-cardElevated/70">
             {/* Scanning red laser line */}
             <motion.div
               animate={{ top: ["0%", "100%", "0%"] }}
@@ -122,7 +122,7 @@ export default function Projects() {
               className="absolute left-0 right-0 h-[2px] bg-red-500 shadow-[0_0_10px_#ef4444] z-10 pointer-events-none"
             />
             {/* Mock Dashboard HUD */}
-            <div className="w-full max-w-[280px] border border-red-500/20 bg-black/60 rounded p-4 font-mono text-[10px] text-red-500/80 relative overflow-hidden">
+            <div className="w-full max-w-[280px] border border-red-500/25 bg-background/85 rounded p-4 font-mono text-[10px] text-red-500 relative overflow-hidden">
               <div className="flex justify-between border-b border-red-500/20 pb-2 mb-2">
                 <span>CANTEEN_SYSTEM_v1.0</span>
                 <span className="animate-pulse">● LIVE</span>
@@ -130,15 +130,15 @@ export default function Projects() {
               <div className="space-y-1.5">
                 <div className="flex justify-between">
                   <span>ORDER #104</span>
-                  <span className="text-emerald-400 font-bold">PREPARING</span>
+                  <span className="text-emerald-500 font-bold">PREPARING</span>
                 </div>
                 <div className="flex justify-between">
                   <span>ORDER #103</span>
-                  <span className="text-zinc-500">COMPLETED</span>
+                  <span className="text-mutedGray">COMPLETED</span>
                 </div>
                 <div className="flex justify-between">
                   <span>REVENUE TODAY</span>
-                  <span className="text-red-400 font-bold">$1,240.50</span>
+                  <span className="text-red-500 font-bold">$1,240.50</span>
                 </div>
               </div>
               
@@ -153,8 +153,8 @@ export default function Projects() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="block text-[8px] text-zinc-500">SCAN &amp; PAY</span>
-                  <span className="text-[10px] text-emerald-400 font-bold">UPI / QR</span>
+                  <span className="block text-[8px] text-mutedGray">SCAN &amp; PAY</span>
+                  <span className="text-[10px] text-emerald-500 font-bold">UPI / QR</span>
                 </div>
               </div>
             </div>
@@ -162,7 +162,7 @@ export default function Projects() {
         );
       case "fitstreak":
         return (
-          <div className="relative w-full h-full flex items-center justify-center p-6 bg-zinc-950/80">
+          <div className="relative w-full h-full flex items-center justify-center p-6 bg-cardElevated/70">
             <div className="relative flex flex-col items-center justify-center">
               {/* Pulsing ring */}
               <svg className="w-32 h-32 transform -rotate-90">
@@ -170,7 +170,7 @@ export default function Projects() {
                   cx="64"
                   cy="64"
                   r="48"
-                  className="stroke-zinc-900"
+                  className="stroke-borderDark"
                   strokeWidth="5"
                   fill="transparent"
                 />
@@ -197,20 +197,20 @@ export default function Projects() {
                   >
                     🔥
                   </motion.span>
-                  <span className="font-mono text-[10px] text-emerald-400 font-bold">14 DAYS</span>
+                  <span className="font-mono text-[10px] text-emerald-500 font-bold">14 DAYS</span>
                 </div>
               </div>
 
               {/* Floating indicators */}
               <motion.div 
                 animate={{ y: isHovered ? -5 : 0 }}
-                className="absolute -top-2 -right-6 bg-zinc-900 border border-emerald-500/20 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-400/90 shadow-lg"
+                className="absolute -top-2 -right-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
               >
                 ❤️ 74 BPM
               </motion.div>
               <motion.div 
                 animate={{ y: isHovered ? 5 : 0 }}
-                className="absolute -bottom-2 -left-6 bg-zinc-900 border border-emerald-500/20 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-400/90 shadow-lg"
+                className="absolute -bottom-2 -left-6 bg-cardBg border border-emerald-500/25 px-2 py-0.5 rounded text-[8px] font-mono text-emerald-500 shadow-lg"
               >
                 ⚡ 640 KCAL
               </motion.div>
@@ -219,7 +219,7 @@ export default function Projects() {
         );
       case "mantra":
         return (
-          <div className="relative w-full h-full flex items-center justify-center p-6 bg-zinc-950/80 overflow-hidden">
+          <div className="relative w-full h-full flex items-center justify-center p-6 bg-cardElevated/70 overflow-hidden">
             {/* Audio Waveform columns */}
             <div className="w-full max-w-[220px] flex items-center justify-between gap-1 h-20">
               {Array.from({ length: 14 }).map((_, i) => {
@@ -269,29 +269,29 @@ export default function Projects() {
         );
       case "fraudshield-ai":
         return (
-          <div className="relative w-full h-full flex items-center justify-center p-6 bg-zinc-950/80 overflow-hidden">
+          <div className="relative w-full h-full flex items-center justify-center p-6 bg-cardElevated/70 overflow-hidden">
             {/* Cybersecurity node topology graph */}
             <svg className="w-full h-full absolute inset-0 z-0">
               <line
                 x1="50%" y1="25%" x2="30%" y2="55%"
-                stroke="rgba(59, 130, 246, 0.25)"
+                stroke="rgba(59, 130, 246, 0.35)"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
               <line
                 x1="50%" y1="25%" x2="70%" y2="55%"
-                stroke="rgba(59, 130, 246, 0.25)"
+                stroke="rgba(59, 130, 246, 0.35)"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
               <line
                 x1="30%" y1="55%" x2="50%" y2="78%"
-                stroke="rgba(59, 130, 246, 0.3)"
+                stroke="rgba(59, 130, 246, 0.4)"
                 strokeWidth="1"
               />
               <line
                 x1="70%" y1="55%" x2="50%" y2="78%"
-                stroke="rgba(239, 68, 68, 0.4)" 
+                stroke="rgba(239, 68, 68, 0.5)" 
                 strokeWidth="1.2"
               />
             </svg>
@@ -301,43 +301,43 @@ export default function Projects() {
               <motion.div
                 animate={{ scale: [1, 1.08, 1] }}
                 transition={{ repeat: Infinity, duration: 2 }}
-                className="absolute top-[18%] left-[45%] w-8 h-8 rounded-full bg-blue-950 border border-blue-500 flex items-center justify-center z-10"
+                className="absolute top-[18%] left-[45%] w-8 h-8 rounded-full bg-cardBg border border-blue-500 flex items-center justify-center z-10"
               >
-                <Cpu className="w-4 h-4 text-blue-400" />
+                <Cpu className="w-4 h-4 text-blue-500" />
               </motion.div>
 
               {/* Secure Node A */}
-              <div className="absolute top-[50%] left-[25%] w-5 h-5 rounded-full bg-zinc-900 border border-blue-500/50 flex items-center justify-center z-10" />
+              <div className="absolute top-[50%] left-[25%] w-5 h-5 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
 
               {/* Suspicious Node B */}
               <motion.div
                 animate={{ scale: [1, 1.2, 1], borderColor: ["#3b82f6", "#ef4444", "#3b82f6"] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
-                className="absolute top-[50%] left-[65%] w-5 h-5 rounded-full bg-red-950/20 border border-red-500 flex items-center justify-center z-10"
+                className="absolute top-[50%] left-[65%] w-5 h-5 rounded-full bg-red-500/15 border border-red-500 flex items-center justify-center z-10"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
               </motion.div>
 
               {/* Database Node */}
-              <div className="absolute top-[72%] left-[45%] w-6 h-6 rounded-full bg-zinc-900 border border-blue-500/50 flex items-center justify-center z-10" />
+              <div className="absolute top-[72%] left-[45%] w-6 h-6 rounded-full bg-cardBg border border-blue-500/50 flex items-center justify-center z-10" />
 
               {/* Alert terminal HUD overlay */}
               <motion.div
-                animate={{ opacity: isHovered ? 1 : 0.8, y: isHovered ? -3 : 0 }}
-                className="absolute bottom-4 left-4 right-4 bg-zinc-950/95 border border-red-500/30 p-2 rounded text-[8px] font-mono text-red-400 shadow-xl"
+                animate={{ opacity: isHovered ? 1 : 0.85, y: isHovered ? -3 : 0 }}
+                className="absolute bottom-4 left-4 right-4 bg-cardBg/95 border border-red-500/35 p-2 rounded text-[8px] font-mono text-red-500 shadow-xl"
               >
                 <div className="font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                   FRAUD TRAVERSAL DETECTED
                 </div>
-                <div className="text-zinc-500 mt-0.5 uppercase">Threat Traverse ID: NODE_03</div>
+                <div className="text-mutedGray mt-0.5 uppercase">Threat Traverse ID: NODE_03</div>
               </motion.div>
             </div>
           </div>
         );
       case "sakhi":
         return (
-          <div className="relative w-full h-full flex flex-col justify-center items-center p-6 bg-zinc-950/80 overflow-hidden">
+          <div className="relative w-full h-full flex flex-col justify-center items-center p-6 bg-cardElevated/70 overflow-hidden">
             {/* WhatsApp convo simulator */}
             <div className="w-full max-w-[240px] space-y-2.5 font-mono text-[9px] relative z-10">
               <motion.div
@@ -345,7 +345,7 @@ export default function Projects() {
                 animate={{ x: 0, opacity: 1 }}
                 className="flex justify-start"
               >
-                <div className="bg-zinc-900 border border-pink-500/20 text-pink-400/80 p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-md">
+                <div className="bg-cardBg border border-pink-500/25 text-pink-500 p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-md">
                   &quot;Tips for daily iron intake?&quot;
                 </div>
               </motion.div>
@@ -356,8 +356,8 @@ export default function Projects() {
                 transition={{ delay: 0.8 }}
                 className="flex justify-end"
               >
-                <div className="bg-pink-950/20 border border-pink-500/30 text-pink-300 p-2 rounded-xl rounded-tr-none max-w-[85%] shadow-md">
-                  <span className="font-bold block text-pink-400 text-[8px] mb-0.5">🌸 SAKHI AI:</span>
+                <div className="bg-pink-500/10 border border-pink-500/30 text-foreground p-2 rounded-xl rounded-tr-none max-w-[85%] shadow-md">
+                  <span className="font-bold block text-pink-500 text-[8px] mb-0.5">🌸 SAKHI AI:</span>
                   &quot;Add spinach to meals. Keep tracking metrics!&quot;
                 </div>
               </motion.div>
@@ -455,7 +455,7 @@ export default function Projects() {
         >
           {/* Top Film Sprocket Line */}
           <div
-            className="absolute top-0 left-0 right-0 h-3 bg-zinc-950 border-b border-borderDark/30 z-10"
+            className="absolute top-0 left-0 right-0 h-3 bg-cardElevated border-b border-borderDark/30 z-10"
             style={sprocketStyle}
           />
           
@@ -474,7 +474,7 @@ export default function Projects() {
                 onMouseLeave={() => setHoveredIdx(null)}
               >
                 {/* Left Side: Custom Animated Graphics Widget */}
-                <div className="w-full h-[38%] lg:w-1/2 lg:h-full bg-zinc-950 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
+                <div className="w-full h-[38%] lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
                   {/* Film metadata details */}
                   <div className="absolute top-2.5 left-3 font-mono text-[8px] text-mutedGray/70 tracking-wider z-10 select-none">
                     EXP {project.number} / ISO 400
@@ -487,7 +487,7 @@ export default function Projects() {
                 </div>
 
                 {/* Right Side: Details & Action links */}
-                <div className="w-full h-[62%] lg:w-1/2 lg:h-full p-5 sm:p-6 lg:p-8 flex flex-col justify-between bg-[#0B0B0E] relative">
+                <div className="w-full h-[62%] lg:w-1/2 lg:h-full p-5 sm:p-6 lg:p-8 flex flex-col justify-between bg-cardBg relative">
                   {/* Kodak logo label */}
                   <div className="absolute top-2.5 right-4 font-mono text-[8px] text-mutedGray/50 select-none">
                     KODAK PORTRA 400
@@ -546,7 +546,7 @@ export default function Projects() {
           
           {/* Bottom Film Sprocket Line */}
           <div
-            className="absolute bottom-0 left-0 right-0 h-3 bg-zinc-950 border-t border-borderDark/30 z-10"
+            className="absolute bottom-0 left-0 right-0 h-3 bg-cardElevated border-t border-borderDark/30 z-10"
             style={sprocketStyle}
           />
         </div>
@@ -557,7 +557,7 @@ export default function Projects() {
         <span className="font-mono text-xs text-mutedGray">
           {projectsData[0]?.number || "01"}
         </span>
-        <div className="h-[2px] flex-grow bg-zinc-900 relative rounded-full overflow-hidden">
+        <div className="h-[2px] flex-grow bg-borderDark relative rounded-full overflow-hidden">
           <motion.div
             className="h-full bg-accent"
             style={{ width: `${progress * 100}%` }}

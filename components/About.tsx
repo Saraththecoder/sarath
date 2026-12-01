@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, Terminal, Users, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
+import { playFeedback } from "@/lib/feedback";
 
 // Count-up helper component that animates when entering the viewport
 function Counter({
@@ -223,10 +224,13 @@ export default function About() {
                 {(Object.keys(tabContent) as TabType[]).map((tab) => (
                   <button
                     key={tab}
-                    onClick={() => setActiveTab(tab)}
+                    onClick={() => {
+                      playFeedback("switch");
+                      setActiveTab(tab);
+                    }}
                     className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-300 relative border ${
                       activeTab === tab
-                        ? "bg-accent border-accent text-background font-semibold"
+                        ? "bg-accent border-accent text-accentFg font-semibold"
                         : "border-borderDark hover:border-accent/60 text-mutedGray hover:text-foreground"
                     }`}
                   >

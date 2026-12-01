@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Terminal as TerminalIcon, Command, ArrowRight } from "lucide-react";
+import { playFeedback } from "@/lib/feedback";
 
 interface HistoryItem {
   command: string;
@@ -56,7 +57,7 @@ export default function TerminalConsole() {
       case "help":
         output = (
           <div className="flex flex-col gap-1 font-mono text-[11px] text-mutedGray uppercase">
-            <p className="text-neutral-100 font-semibold">VALID COMMANDS:</p>
+            <p className="text-foreground font-semibold">VALID COMMANDS:</p>
             <p className="pl-4"><span className="text-accent">about</span>     - STATEMENT OF PURPOSE & FOCUS</p>
             <p className="pl-4"><span className="text-accent">skills</span>    - OVERVIEW OF TECHNICAL TOOLCHAIN</p>
             <p className="pl-4"><span className="text-accent">projects</span>  - TOP-TIER DIGITAL RELEASES</p>
@@ -70,7 +71,7 @@ export default function TerminalConsole() {
       case "about":
         output = (
           <div className="font-mono text-[11px] text-mutedGray uppercase leading-relaxed">
-            <p className="text-neutral-100 font-semibold mb-1">ABOUT SARATH:</p>
+            <p className="text-foreground font-semibold mb-1">ABOUT SARATH:</p>
             <p>B.Tech Artificial Intelligence and Machine Learning student at AITS Tirupati.</p>
             <p>GPA: 9.03 / 10 &middot; Google Student Ambassador &middot; GSSoC Contributor.</p>
             <p className="mt-2">I design and develop responsive, high-performance web products that leverage ML backends and feature rich visual interactions.</p>
@@ -81,7 +82,7 @@ export default function TerminalConsole() {
       case "skills":
         output = (
           <div className="font-mono text-[11px] text-mutedGray uppercase flex flex-col gap-2">
-            <p className="text-neutral-100 font-semibold">TECHNICAL CAPABILITIES:</p>
+            <p className="text-foreground font-semibold">TECHNICAL CAPABILITIES:</p>
             <div>
               <p className="text-accent font-semibold">[FRONTEND]</p>
               <p>REACT &bull; NEXT.JS &bull; TYPESCRIPT &bull; TAILWIND CSS &bull; HTML/CSS</p>
@@ -101,7 +102,7 @@ export default function TerminalConsole() {
       case "projects":
         output = (
           <div className="font-mono text-[11px] text-mutedGray uppercase flex flex-col gap-2">
-            <p className="text-neutral-100 font-semibold">SELECTED RELEASES:</p>
+            <p className="text-foreground font-semibold">SELECTED RELEASES:</p>
             <div>
               <p className="text-accent font-semibold">01 // AITS CANTEEN</p>
               <p>COLLEGE ORDERING PLATFORM INTEGRATING FIREBASE & GEMINI ADMIN SUITE.</p>
@@ -121,7 +122,7 @@ export default function TerminalConsole() {
       case "contact":
         output = (
           <div className="font-mono text-[11px] text-mutedGray uppercase leading-relaxed">
-            <p className="text-neutral-100 font-semibold mb-1">COMMUNICATION PATHWAYS:</p>
+            <p className="text-foreground font-semibold mb-1">COMMUNICATION PATHWAYS:</p>
             <p>EMAIL    : bhasasarathkumar051@gmail.com</p>
             <p>LINKEDIN : linkedin.com/in/sarathakumarm3001</p>
             <p>GITHUB   : github.com/sarathkumarbhasa</p>
@@ -131,7 +132,7 @@ export default function TerminalConsole() {
 
       case "secret":
         output = (
-          <div className="font-mono text-[11px] border border-accent/40 bg-accent/5 p-4 uppercase leading-relaxed text-neutral-200">
+          <div className="font-mono text-[11px] border border-accent/40 bg-accent/5 p-4 uppercase leading-relaxed text-foreground">
             <p className="text-accent font-extrabold text-sm mb-1">[ACCESS GRANTED -- SECRET ENVELOPE]</p>
             <p className="font-semibold text-xs mt-2">LOOKING FOR A HIGH-PERFORMANCE INTERN?</p>
             <p className="text-mutedGray mt-1">SARATH HAS THE SYSTEM CAPACITY FOR IMMEDIATE DEPLOYMENT:</p>
@@ -152,11 +153,23 @@ export default function TerminalConsole() {
         return;
 
       default:
+        playFeedback("error");
         output = (
           <p className="font-mono text-xs text-red-500 uppercase">
             COMMAND NOT FOUND: &quot;{trimmedCmd}&quot;. TYPE &quot;help&quot; FOR OPTIONS.
           </p>
         );
+    }
+
+    if (
+      trimmedCmd === "help" ||
+      trimmedCmd === "about" ||
+      trimmedCmd === "skills" ||
+      trimmedCmd === "projects" ||
+      trimmedCmd === "contact" ||
+      trimmedCmd === "secret"
+    ) {
+      playFeedback(trimmedCmd === "secret" ? "success" : "send");
     }
 
     setHistory((prev) => [...prev, { command: cmdText, output }]);
@@ -190,14 +203,14 @@ export default function TerminalConsole() {
         {/* Terminal Window */}
         <div 
           onClick={focusInput}
-          className="w-full max-w-4xl mx-auto border border-borderDark bg-[#0d0d0d] shadow-lg rounded-none overflow-hidden cursor-text"
+          className="w-full max-w-4xl mx-auto border border-borderDark bg-cardBg shadow-lg rounded-none overflow-hidden cursor-text"
         >
           {/* macOS-style Header */}
-          <div className="w-full bg-[#181818] border-b border-borderDark px-4 py-3 flex items-center justify-between">
+          <div className="w-full bg-cardElevated border-b border-borderDark px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-full bg-accent opacity-80" />
-              <div className="w-2.5 h-2.5 rounded-full bg-neutral-600" />
-              <div className="w-2.5 h-2.5 rounded-full bg-neutral-800" />
+              <div className="w-2.5 h-2.5 rounded-full bg-mutedGray/50" />
+              <div className="w-2.5 h-2.5 rounded-full bg-borderDark" />
             </div>
             
             <div className="flex items-center gap-1.5 font-mono text-[10px] text-mutedGray uppercase tracking-wider">
@@ -218,7 +231,7 @@ export default function TerminalConsole() {
                 {item.command !== "welcome" && (
                   <div className="flex items-center gap-2 font-mono text-xs">
                     <span className="text-accent font-semibold">guest@skb-portfolio:~$</span>
-                    <span className="text-neutral-200 font-medium">{item.command}</span>
+                    <span className="text-foreground font-medium">{item.command}</span>
                   </div>
                 )}
                 <div>{item.output}</div>
@@ -227,7 +240,7 @@ export default function TerminalConsole() {
           </div>
 
           {/* Prompt input field */}
-          <div className="w-full bg-[#111111] border-t border-borderDark px-6 py-4 flex items-center gap-2">
+          <div className="w-full bg-cardElevated border-t border-borderDark px-6 py-4 flex items-center gap-2">
             <span className="font-mono text-xs text-accent font-semibold shrink-0">guest@skb-portfolio:~$</span>
             <input
               ref={inputRef}
@@ -235,7 +248,7 @@ export default function TerminalConsole() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent border-none outline-none font-mono text-xs text-neutral-200 placeholder-neutral-700 uppercase"
+              className="w-full bg-transparent border-none outline-none font-mono text-xs text-foreground placeholder-mutedGray/40 uppercase"
               placeholder="TYPE COMMAND HERE..."
               autoComplete="off"
               autoCorrect="off"

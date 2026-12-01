@@ -4,11 +4,23 @@
 
 :root {
   --background: #08080A;
+  --background-rgb: 8 8 10;
   --foreground: #EDEDEF;
+  --foreground-rgb: 237 237 239;
   --accent: #E50914;
+  --accent-rgb: 229 9 20;
+  --accent-fg: #FFFFFF;
+  --accent-fg-rgb: 255 255 255;
   --card-bg: #0F0F12;
+  --card-bg-rgb: 15 15 18;
+  --card-elevated: #16161B;
+  --card-elevated-rgb: 22 22 27;
   --border-dark: #1E1E24;
+  --border-dark-rgb: 30 30 36;
   --muted-gray: #8A8A93;
+  --muted-gray-rgb: 138 138 147;
+  --grid-line: rgba(255, 255, 255, 0.035);
+  color-scheme: dark;
 }
 
 /* Base Body Styles */
@@ -25,6 +37,7 @@ body {
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 
@@ -34,8 +47,8 @@ body {
   position: fixed;
   inset: 0;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 50px 50px;
   pointer-events: none;
   z-index: 1;

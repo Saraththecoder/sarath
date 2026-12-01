@@ -52,10 +52,10 @@ export default function RubikCubeLab() {
   return (
     <section
       id="rubik-lab"
-      className="relative w-full py-20 px-6 md:px-16 border-t border-[#1e1e24] z-10 bg-[#08080a] overflow-hidden select-none"
+      className="relative w-full py-20 px-6 md:px-16 border-t border-borderDark z-10 bg-background overflow-hidden select-none"
     >
       {/* Background Watermark */}
-      <div className="absolute left-0 top-0 pointer-events-none select-none text-zinc-900 font-syne font-extrabold text-[12rem] md:text-[18rem] opacity-20 leading-none -translate-y-12 -translate-x-12 uppercase">
+      <div className="absolute left-0 top-0 pointer-events-none select-none text-borderDark font-syne font-extrabold text-[12rem] md:text-[18rem] opacity-25 leading-none -translate-y-12 -translate-x-12 uppercase">
         HOBBY
       </div>
 
@@ -64,18 +64,18 @@ export default function RubikCubeLab() {
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-3 flex items-center gap-2">
-            <span className="font-mono text-sm tracking-widest text-[#E50914] font-bold">05 //</span>
-            <span className="font-mono text-xs uppercase tracking-widest text-zinc-500 font-semibold">
+            <span className="font-mono text-sm tracking-widest text-accent font-bold">05 //</span>
+            <span className="font-mono text-xs uppercase tracking-widest text-mutedGray font-semibold">
               CREATIVE LAB
             </span>
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2 className="font-syne font-extrabold text-5xl md:text-7xl leading-none uppercase text-white tracking-tight">
+            <h2 className="font-syne font-extrabold text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight">
               HOBBIES &amp; CRAFT
             </h2>
-            <div className="h-[2px] flex-grow bg-[#1e1e24] mx-4 mb-3 hidden md:block" />
-            <span className="font-mono text-xs uppercase text-[#E50914] tracking-[0.2em] font-semibold shrink-0">
+            <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
+            <span className="font-mono text-xs uppercase text-accent tracking-[0.2em] font-semibold shrink-0">
               3D INTERACTIVE MODELS
             </span>
           </div>
@@ -85,15 +85,15 @@ export default function RubikCubeLab() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           
           {/* Card 1: Photography Camera */}
-          <div className="border border-[#1e1e24] bg-[#0d0d10] p-6 flex flex-col justify-between items-center relative shadow-[0_0_20px_rgba(0,0,0,0.5)] min-h-[360px] overflow-hidden group">
-            <div className="w-full flex justify-between font-mono text-[9px] text-zinc-500 uppercase tracking-widest z-10">
+          <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[360px] overflow-hidden group">
+            <div className="w-full flex justify-between font-mono text-[9px] text-mutedGray uppercase tracking-widest z-10">
               <span>01 // PHOTOGRAPHY</span>
               <span>EXPOSURE_CAPTURED</span>
             </div>
 
             {/* Picture Frame Viewport */}
             <div className="w-full flex items-center justify-center relative flex-grow min-h-[200px] py-4 z-10">
-              <div className="relative w-full aspect-[4/3] border border-[#1e1e24] bg-black overflow-hidden rounded-sm group/img">
+              <div className="relative w-full aspect-[4/3] border border-borderDark bg-black overflow-hidden rounded-sm group/img">
                 <video
                   src="/camera.mp4"
                   autoPlay
@@ -103,27 +103,27 @@ export default function RubikCubeLab() {
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 pointer-events-none" />
-                <div className="absolute bottom-2 left-3 font-mono text-[8px] text-zinc-400 pointer-events-none">
+                <div className="absolute bottom-2 left-3 font-mono text-[8px] text-zinc-300 pointer-events-none">
                   CAMERA SHOWCASE // PLAYING VIDEO
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-[9px] text-zinc-500 uppercase tracking-wider text-center border-t border-[#1e1e24] w-full pt-3 z-10">
+            <div className="font-mono text-[9px] text-mutedGray uppercase tracking-wider text-center border-t border-borderDark w-full pt-3 z-10">
               Capturing light &amp; geometry
             </div>
           </div>
 
           {/* Card 2: Video Editing */}
-          <div className="border border-[#1e1e24] bg-[#0d0d10] p-6 flex flex-col justify-between items-center relative shadow-[0_0_20px_rgba(0,0,0,0.5)] min-h-[360px] overflow-hidden group">
-            <div className="w-full flex justify-between font-mono text-[9px] text-zinc-500 uppercase tracking-widest z-10">
+          <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[360px] overflow-hidden group">
+            <div className="w-full flex justify-between font-mono text-[9px] text-mutedGray uppercase tracking-widest z-10">
               <span>02 // VIDEO EDITING</span>
               <span>TIMELINE_RENDER</span>
             </div>
 
             {/* Video Viewport */}
             <div className="w-full flex items-center justify-center relative flex-grow min-h-[200px] py-4 z-10">
-              <div className="relative w-full aspect-[4/3] border border-[#1e1e24] bg-black overflow-hidden rounded-sm group/img">
+              <div className="relative w-full aspect-[4/3] border border-borderDark bg-black overflow-hidden rounded-sm group/img">
                 <video
                   src="/editing.mp4"
                   autoPlay
@@ -133,20 +133,20 @@ export default function RubikCubeLab() {
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 pointer-events-none" />
-                <div className="absolute bottom-2 left-3 font-mono text-[8px] text-zinc-400 pointer-events-none">
+                <div className="absolute bottom-2 left-3 font-mono text-[8px] text-zinc-300 pointer-events-none">
                   EDITING FLOW // PLAYING VIDEO
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-[9px] text-zinc-500 uppercase tracking-wider text-center border-t border-[#1e1e24] w-full pt-3 z-10">
+            <div className="font-mono text-[9px] text-mutedGray uppercase tracking-wider text-center border-t border-borderDark w-full pt-3 z-10">
               Narrative timeline &amp; cuts
             </div>
           </div>
 
           {/* Card 3: Rubik's Cube */}
-          <div className="border border-[#1e1e24] bg-[#0d0d10] p-6 flex flex-col justify-between items-center relative shadow-[0_0_20px_rgba(0,0,0,0.5)] min-h-[360px]">
-            <div className="w-full flex justify-between font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
+          <div className="border border-borderDark bg-cardBg p-6 flex flex-col justify-between items-center relative shadow-lg min-h-[360px]">
+            <div className="w-full flex justify-between font-mono text-[9px] text-mutedGray uppercase tracking-widest">
               <span>03 // CUBE SOLVING</span>
               <span>3X3_PUZZLE</span>
             </div>
@@ -162,44 +162,44 @@ export default function RubikCubeLab() {
               >
                 {/* FACE 1: FRONT */}
                 <div className="absolute inset-0" style={{ transform: "translateZ(64px)", transformStyle: "preserve-3d" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("F")}
                   </div>
                 </div>
                 {/* FACE 2: BACK */}
                 <div className="absolute inset-0" style={{ transform: "rotateY(180deg) translateZ(64px)" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("B")}
                   </div>
                 </div>
                 {/* FACE 3: UP */}
                 <div className="absolute inset-0" style={{ transform: "rotateX(90deg) translateZ(64px)" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("U")}
                   </div>
                 </div>
                 {/* FACE 4: DOWN */}
                 <div className="absolute inset-0" style={{ transform: "rotateX(-90deg) translateZ(64px)" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("D")}
                   </div>
                 </div>
                 {/* FACE 5: LEFT */}
                 <div className="absolute inset-0" style={{ transform: "rotateY(-90deg) translateZ(64px)" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("L")}
                   </div>
                 </div>
                 {/* FACE 6: RIGHT */}
                 <div className="absolute inset-0" style={{ transform: "rotateY(90deg) translateZ(64px)" }}>
-                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#060608] border border-[#1e1e24]">
+                  <div className="w-full h-full grid grid-cols-3 grid-rows-3 p-1 bg-[#111114] border border-borderDark">
                     {renderCubeStickers("R")}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-[9px] text-zinc-500 uppercase tracking-wider text-center border-t border-[#1e1e24] w-full pt-3">
+            <div className="font-mono text-[9px] text-mutedGray uppercase tracking-wider text-center border-t border-borderDark w-full pt-3">
               Spatial logic &amp; algorithms
             </div>
           </div>

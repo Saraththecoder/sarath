@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
+import { playFeedback } from "@/lib/feedback";
 
 const SOCIAL_LINKS = [
   { label: "GITHUB", url: "https://github.com/sarathkumarbhasa" },
@@ -71,6 +72,7 @@ export default function Contact() {
     if (!formData.name || !formData.email || !formData.message) return;
 
     setStatus("sending");
+    playFeedback("send");
 
     const whatsappNum = "91807244332";
     const textMessage = `Hello Sarath,\n\nName: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`;
@@ -80,6 +82,7 @@ export default function Contact() {
     setTimeout(() => {
       window.open(whatsappUrl, "_blank");
       setStatus("success");
+      playFeedback("success");
       setFormData({ name: "", email: "", message: "" });
       setTimeout(() => setStatus("idle"), 5000);
     }, 1200);
@@ -120,7 +123,7 @@ export default function Contact() {
             </div>
 
             {/* Resume CV Download Card (Hiring Manager Value Add) */}
-            <div className="flex flex-col gap-4 border border-borderDark bg-[#0a0a0d] p-6 max-w-md relative group hover:border-accent/40 transition-colors">
+            <div className="flex flex-col gap-4 border border-borderDark bg-cardBg p-6 max-w-md relative group hover:border-accent/40 transition-colors">
               <div className="absolute top-2 right-4 font-mono text-[8px] text-mutedGray/40">CREDENTIAL_FILE</div>
               <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
                 Credentials &amp; CV
@@ -140,7 +143,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <div className="lg:col-span-6 border border-borderDark bg-[#0a0a0d] p-8 relative shadow-xl">
+          <div className="lg:col-span-6 border border-borderDark bg-cardBg p-8 relative shadow-xl">
             <div className="absolute top-2.5 right-4 font-mono text-[8px] text-mutedGray/50 select-none">
               SECURE_MAIL_v1.0
             </div>
@@ -163,7 +166,7 @@ export default function Contact() {
                   required
                   disabled={status === "sending"}
                   placeholder="E.G. JOHN DOE"
-                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none placeholder-zinc-800"
+                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none placeholder-mutedGray/40"
                 />
               </div>
 
@@ -180,7 +183,7 @@ export default function Contact() {
                   required
                   disabled={status === "sending"}
                   placeholder="E.G. JOHN@EXAMPLE.COM"
-                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none placeholder-zinc-800"
+                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none placeholder-mutedGray/40"
                 />
               </div>
 
@@ -197,7 +200,7 @@ export default function Contact() {
                   required
                   disabled={status === "sending"}
                   placeholder="DESCRIBE THE ENGAGEMENT OPPORTUNITY..."
-                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none resize-none placeholder-zinc-800"
+                  className="bg-background border border-borderDark focus:border-accent text-foreground font-mono text-xs p-3 outline-none transition-colors w-full rounded-none resize-none placeholder-mutedGray/40"
                 />
               </div>
 
@@ -206,10 +209,10 @@ export default function Contact() {
                 disabled={status === "sending" || status === "success"}
                 className={`mt-2 py-4 border font-mono text-xs uppercase tracking-widest font-bold transition-all duration-300 ${
                   status === "sending"
-                    ? "bg-[#111115] border-borderDark text-mutedGray cursor-not-allowed"
+                    ? "bg-cardElevated border-borderDark text-mutedGray cursor-not-allowed"
                     : status === "success"
-                    ? "bg-accent border-accent text-background cursor-default"
-                    : "bg-[#0b0b0e] border-borderDark hover:border-accent text-foreground hover:text-background hover:bg-accent"
+                    ? "bg-accent border-accent text-accentFg cursor-default"
+                    : "bg-cardElevated border-borderDark hover:border-accent text-foreground hover:text-accentFg hover:bg-accent"
                 }`}
               >
                 {status === "sending"

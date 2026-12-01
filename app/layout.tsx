@@ -4,10 +4,15 @@ import SmoothScroll from "@/components/SmoothScroll";
 
 import PageTransition from "@/components/PageTransition";
 import Chatbot from "@/components/Chatbot";
+import AppearanceSwitcher from "@/components/AppearanceSwitcher";
+import FeedbackController from "@/components/FeedbackController";
 
 export const metadata: Metadata = {
   title: "Sarath Kumar Bhasa | Frontend Developer & UI/UX Designer",
   description: "Awwwards-worthy portfolio of Sarath Kumar Bhasa — a frontend developer, UI/UX designer, and AI/ML student from Tirupati, India. Focused on dark brutalist luxury craft.",
+  icons: {
+    icon: "/favicon.ico",
+  },
   keywords: [
     "Sarath Kumar Bhasa",
     "Frontend Developer",
@@ -38,6 +43,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var raw=localStorage.getItem("portfolio-theme-vars");if(!raw)return;var vars=JSON.parse(raw);var r=document.documentElement;for(var k in vars){if(k==="colorScheme"){r.style.colorScheme=vars[k];}else{r.style.setProperty(k,vars[k]);}}}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="antialiased relative min-h-screen bg-background text-foreground font-mono">
         {/* Background Grid Texture */}
@@ -50,6 +60,12 @@ export default function RootLayout({
 
         {/* Swipe animation on load */}
         <PageTransition />
+
+        {/* Appearance Theme Switcher */}
+        <AppearanceSwitcher />
+
+        {/* Interactive Sound & Haptics Controller */}
+        <FeedbackController />
 
         {/* Interactive Chatbot */}
         <Chatbot />
