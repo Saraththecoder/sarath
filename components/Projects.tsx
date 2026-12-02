@@ -491,28 +491,15 @@ export default function Projects() {
             const accentTextClass = projectAccentTexts[project.id as keyof typeof projectAccentTexts] || "";
             const accentBgClass = projectAccentBgs[project.id as keyof typeof projectAccentBgs] || "";
             const electricColor = projectElectricColors[project.id] || "#E50914";
+            const cardSizeClass =
+              "project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[min(450px,62dvh)] sm:h-[min(470px,60dvh)] lg:h-[52vh] lg:min-h-[380px] flex-shrink-0";
 
-            return (
-              <ElectricBorder
-                key={project.id}
-                color={electricColor}
-                speed={isHovered ? 1.3 : 0.9}
-                chaos={0.45}
-                spread={0.45}
-                thickness={1.4}
-                strands={3}
-                glow={0.55}
-                intensity={isHovered ? 1.1 : 0.78}
-                arcs={isHovered ? 1.8 : 0.8}
-                borderRadius={isDesktop ? 0 : 12}
-                theme={isLightTheme ? "light" : "dark"}
-                className="project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[min(450px,62dvh)] sm:h-[min(470px,60dvh)] lg:h-[52vh] lg:min-h-[380px] flex-shrink-0"
+            const cardInner = (
+              <div
+                className={`w-full h-full flex flex-col lg:flex-row border border-borderDark/60 lg:border-x lg:border-y-0 bg-cardBg relative z-0 overflow-hidden rounded-xl lg:rounded-none transition-shadow duration-500 ease-out ${accentBorderClass}`}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseLeave={() => setHoveredIdx(null)}
               >
-                <div
-                  className={`w-full h-full flex flex-col lg:flex-row border border-borderDark/60 lg:border-x lg:border-y-0 bg-cardBg relative z-0 overflow-hidden rounded-xl lg:rounded-none transition-shadow duration-500 ease-out ${accentBorderClass}`}
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onMouseLeave={() => setHoveredIdx(null)}
-                >
                 {/* Left Side: Custom Animated Graphics Widget */}
                 <div className="w-full h-[40%] sm:h-[42%] lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
                   {/* Film metadata details */}
@@ -592,6 +579,39 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
+            );
+
+            if (!isDesktop) {
+              return (
+                <div
+                  key={project.id}
+                  className={`${cardSizeClass} rounded-xl`}
+                  style={{
+                    boxShadow: `0 0 0 1px ${electricColor}55, 0 0 18px ${electricColor}22`,
+                  }}
+                >
+                  {cardInner}
+                </div>
+              );
+            }
+
+            return (
+              <ElectricBorder
+                key={project.id}
+                color={electricColor}
+                speed={isHovered ? 1.3 : 0.9}
+                chaos={0.45}
+                spread={0.45}
+                thickness={1.4}
+                strands={2}
+                glow={0.55}
+                intensity={isHovered ? 1.1 : 0.75}
+                arcs={isHovered ? 1.4 : 0.5}
+                borderRadius={0}
+                theme={isLightTheme ? "light" : "dark"}
+                className={cardSizeClass}
+              >
+                {cardInner}
               </ElectricBorder>
             );
           })}

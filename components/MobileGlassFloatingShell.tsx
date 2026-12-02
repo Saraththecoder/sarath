@@ -27,14 +27,14 @@ interface MobileGlassFloatingShellProps {
 }
 
 /**
- * Wraps floating action icon buttons in React Bits' GlassSurface on mobile (< 640px)
- * and passes children straight through on larger screens.
+ * Wraps floating action icon buttons in React Bits' GlassSurface (hardware-accelerated
+ * frosted glass mode without heavy SVG displacement filters) on mobile (< 640px).
  */
 export default function MobileGlassFloatingShell({
   children,
   isActive = false,
   isDimmed = false,
-  size = 52,
+  size = 48,
 }: MobileGlassFloatingShellProps) {
   const isMobile = useIsMobile();
 
@@ -46,19 +46,14 @@ export default function MobileGlassFloatingShell({
     <GlassSurface
       width={size}
       height={size}
-      borderRadius={16}
-      borderWidth={0.08}
-      brightness={55}
-      opacity={0.94}
-      blur={12}
-      displace={0.4}
-      backgroundOpacity={0.14}
-      saturation={1.6}
-      distortionScale={-140}
-      className={`mobile-glass-shell transition-opacity duration-200 ${
+      borderRadius={14}
+      refraction={false}
+      backgroundOpacity={0.22}
+      saturation={1.35}
+      className={`mobile-glass-shell bg-background/75 border transition-opacity duration-200 ${
         isActive
-          ? "ring-1 ring-accent shadow-[0_6px_22px_rgb(var(--accent-rgb)/0.35)]"
-          : "shadow-[0_8px_24px_rgba(0,0,0,0.32)]"
+          ? "border-accent shadow-[0_6px_20px_rgb(var(--accent-rgb)/0.32)]"
+          : "border-foreground/20 shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
       } ${isDimmed ? "opacity-75" : "opacity-100"}`}
     >
       {children}

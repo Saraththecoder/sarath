@@ -202,11 +202,25 @@ const BlurText = ({
   const [phase, setPhase] = useState(() => startPhase(trigger));
   const firstPhase = useRef(phase).current;
   const [focusWord, setFocusWord] = useState(-1);
+  const [isCompact, setIsCompact] = useState(false);
   const settledRef = useRef(phase === 'rest');
   const completeRef = useRef(onAnimationComplete);
   completeRef.current = onAnimationComplete;
 
-  const fx = useMemo(() => buildEffect(effect, direction, blur, distance), [effect, direction, blur, distance]);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsCompact(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const effectiveBlur = isCompact ? 0 : blur;
+  const fx = useMemo(
+    () => buildEffect(effect, direction, effectiveBlur, distance),
+    [effect, direction, effectiveBlur, distance]
+  );
 
   const custom = Boolean(animationFrom || animationTo || easing);
   const fromSnapshot = animationFrom ?? fx.from;

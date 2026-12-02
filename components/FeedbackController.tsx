@@ -76,7 +76,7 @@ export default function FeedbackController() {
   };
 
   return (
-    <div className="fixed bottom-4 left-[5rem] sm:bottom-6 sm:left-[5.75rem] z-50">
+    <div className="fixed bottom-4 left-[4.75rem] sm:bottom-6 sm:left-[5.75rem] z-50">
       <MobileGlassFloatingShell isActive={soundOn} isDimmed={!soundOn}>
         <AnimatedButton
           type="button"

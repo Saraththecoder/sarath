@@ -171,8 +171,7 @@ export default function Contact() {
                 onClick={() => {
                   window.open("/Sarath Kumar Bhasa.docx", "_blank", "noopener,noreferrer");
                 }}
-                className="w-max mt-2 font-mono text-[10px] uppercase tracking-widest"
-                style={{ padding: "10px 18px" }}
+                className="w-max mt-2 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest"
               >
                 <span>[Download CV]</span>
                 <AnimateIcon animation="nudge-r">
@@ -250,8 +249,7 @@ export default function Contact() {
                 size="md"
                 autoAnimate={status === "idle"}
                 disabled={status === "sending" || status === "success"}
-                className="mt-2 w-full font-mono text-xs uppercase tracking-widest font-bold"
-                style={{ padding: "16px 24px" }}
+                className="mt-2 w-full px-6 py-4 font-mono text-xs uppercase tracking-widest font-bold"
               >
                 {status === "sending" ? (
                   <span>TRANSMITTING...</span>

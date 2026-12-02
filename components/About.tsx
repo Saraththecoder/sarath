@@ -302,19 +302,9 @@ export default function About() {
                       />
                     </div>
 
-                    <BlurText
-                      key={`bio-${activeTab}`}
-                      trigger="load"
-                      as="p"
-                      text={tabContent[activeTab].bio}
-                      animateBy="words"
-                      direction="bottom"
-                      delay={18}
-                      stepDuration={0.2}
-                      blur={6}
-                      distance={14}
-                      className="font-mono text-xs uppercase tracking-wider text-mutedGray leading-relaxed"
-                    />
+                    <p className="font-mono text-xs uppercase tracking-wider text-mutedGray leading-relaxed">
+                      {tabContent[activeTab].bio}
+                    </p>
 
                     <ul className="flex flex-col gap-2.5 mt-2">
                       {tabContent[activeTab].bullets.map((bullet, idx) => (

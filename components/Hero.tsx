@@ -395,8 +395,7 @@ export default function Hero() {
             onClick={() => {
               document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="w-full sm:w-auto font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold whitespace-nowrap"
-            style={{ padding: "14px 24px" }}
+            className="w-full sm:w-auto px-3 sm:px-7 py-3.5 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold whitespace-nowrap"
           >
             <span>View Work</span>
             <AnimateIcon animation="nudge-tr">
@@ -409,8 +408,7 @@ export default function Hero() {
             onClick={() => {
               window.open("/Sarath Kumar Bhasa.docx", "_blank", "noopener,noreferrer");
             }}
-            className="w-full sm:w-auto font-mono text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap"
-            style={{ padding: "14px 24px" }}
+            className="w-full sm:w-auto px-3 sm:px-7 py-3.5 font-mono text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap"
           >
             <span>Download CV</span>
             <AnimateIcon animation="float">
