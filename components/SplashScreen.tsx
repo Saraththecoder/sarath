@@ -112,6 +112,7 @@ export default function SplashScreen() {
   return (
     <motion.div
       aria-label="Language welcome splash screen"
+      onClick={triggerExit}
       initial={{ opacity: 1, scale: 1 }}
       animate={
         isExiting

@@ -216,7 +216,7 @@ const BlurText = ({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const effectiveBlur = isCompact ? 0 : blur;
+  const effectiveBlur = isCompact ? Math.min(blur, 4) : blur;
   const fx = useMemo(
     () => buildEffect(effect, direction, effectiveBlur, distance),
     [effect, direction, effectiveBlur, distance]

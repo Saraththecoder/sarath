@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projectsData } from "@/lib/data";
 import { AnimatedLinkButton, AnimateIcon } from "@/components/animate-ui";
 import ElectricBorder from "@/components/ElectricBorder";
+import MobileElectricBorder from "@/components/MobileElectricBorder";
 import BlurText from "@/components/BlurText";
 
 // Register GSAP ScrollTrigger
@@ -583,15 +584,15 @@ export default function Projects() {
 
             if (!isDesktop) {
               return (
-                <div
+                <MobileElectricBorder
                   key={project.id}
-                  className={`${cardSizeClass} rounded-xl`}
-                  style={{
-                    boxShadow: `0 0 0 1px ${electricColor}55, 0 0 18px ${electricColor}22`,
-                  }}
+                  color={electricColor}
+                  borderRadius={12}
+                  isActive={isHovered}
+                  className={cardSizeClass}
                 >
                   {cardInner}
-                </div>
+                </MobileElectricBorder>
               );
             }
 

@@ -12,7 +12,7 @@
   justify-content: center;
   gap: 0.5em;
   margin: 0;
-  border: 0;
+  border: 1px solid var(--sb-border, transparent);
   border-radius: var(--sb-radius);
   font: inherit;
   font-weight: 500;
@@ -47,17 +47,17 @@
   transform: none;
 }
 
-.specular-button--sm {
+:where(.specular-button--sm) {
   padding: 10px 20px;
   font-size: 0.875rem;
 }
 
-.specular-button--md {
+:where(.specular-button--md) {
   padding: 14px 28px;
   font-size: 1rem;
 }
 
-.specular-button--lg {
+:where(.specular-button--lg) {
   padding: 18px 38px;
   font-size: 1.125rem;
 }

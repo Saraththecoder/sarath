@@ -48,12 +48,12 @@ export default function MobileGlassFloatingShell({
       height={size}
       borderRadius={14}
       refraction={false}
-      backgroundOpacity={0.22}
-      saturation={1.35}
-      className={`mobile-glass-shell bg-background/75 border transition-opacity duration-200 ${
+      backgroundOpacity={0.28}
+      saturation={1.5}
+      className={`mobile-glass-shell bg-background/55 backdrop-blur-md border transition-opacity duration-200 ${
         isActive
-          ? "border-accent shadow-[0_6px_20px_rgb(var(--accent-rgb)/0.32)]"
-          : "border-foreground/20 shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+          ? "border-accent shadow-[0_6px_20px_rgb(var(--accent-rgb)/0.35)]"
+          : "border-foreground/25 shadow-[0_6px_20px_rgba(0,0,0,0.35)]"
       } ${isDimmed ? "opacity-75" : "opacity-100"}`}
     >
       {children}
