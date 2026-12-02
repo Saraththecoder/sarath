@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, ArrowRight, Check } from "lucide-react";
 import { playFeedback } from "@/lib/feedback";
+import { AnimatedLinkButton, AnimateIcon } from "@/components/animate-ui";
+import ThemeSpecularButton from "@/components/ThemeSpecularButton";
+import BlurText from "@/components/BlurText";
 
 const SOCIAL_LINKS = [
   { label: "GITHUB", url: "https://github.com/sarathkumarbhasa" },
@@ -45,17 +48,22 @@ function EmailScrambler() {
   };
 
   return (
-    <a
+    <AnimatedLinkButton
       href={`mailto:${originalEmail}`}
+      hoverLift={false}
       onMouseEnter={startScramble}
       className="flex items-center gap-2.5 sm:gap-3 font-mono text-xs sm:text-base md:text-lg text-accent tracking-wider uppercase font-semibold relative py-2 group select-all cursor-pointer max-w-full"
     >
-      <Mail className="w-4 h-4 text-accent shrink-0 group-hover:rotate-12 transition-transform duration-300" />
+      <AnimateIcon animation="bounce">
+        <Mail className="w-4 h-4 text-accent shrink-0" />
+      </AnimateIcon>
       <span className="break-all relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100">
         {displayText}
       </span>
-      <ArrowUpRight className="w-4 h-4 text-accent shrink-0 opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1 group-hover:-translate-y-1" />
-    </a>
+      <AnimateIcon animation="nudge-tr">
+        <ArrowUpRight className="w-4 h-4 text-accent shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
+      </AnimateIcon>
+    </AnimatedLinkButton>
   );
 }
 
@@ -116,8 +124,28 @@ export default function Contact() {
                 data-velocity-skew
                 className="text-4xl sm:text-5xl md:text-7xl font-syne font-extrabold uppercase leading-none tracking-tight select-none flex flex-col will-change-transform"
               >
-                <span className="text-stroke">LET&apos;S BUILD</span>
-                <span className="text-foreground">SOMETHING</span>
+                <BlurText
+                  as="span"
+                  text="LET'S BUILD"
+                  animateBy="words"
+                  direction="bottom"
+                  delay={80}
+                  stepDuration={0.3}
+                  blur={10}
+                  distance={28}
+                  className="text-stroke"
+                />
+                <BlurText
+                  as="span"
+                  text="SOMETHING"
+                  animateBy="words"
+                  direction="bottom"
+                  delay={140}
+                  stepDuration={0.32}
+                  blur={10}
+                  distance={28}
+                  className="text-foreground"
+                />
               </h2>
               
               <div className="mt-4 flex flex-col gap-4">
@@ -137,14 +165,20 @@ export default function Contact() {
               <p className="font-mono text-[10px] text-mutedGray uppercase tracking-wider leading-relaxed">
                 Looking for a quick summary of Sarath&apos;s academic standing and hackathon details? Download his CV here.
               </p>
-              <a
-                href="/Sarath Kumar Bhasa.docx"
-                target="_blank"
-                className="flex items-center justify-between w-max gap-3 mt-2 px-4 py-2.5 border border-borderDark hover:border-accent bg-background text-foreground hover:text-accent font-mono text-[10px] uppercase tracking-widest transition-all duration-300 group/btn"
+              <ThemeSpecularButton
+                variant="glass"
+                size="sm"
+                onClick={() => {
+                  window.open("/Sarath Kumar Bhasa.docx", "_blank", "noopener,noreferrer");
+                }}
+                className="w-max mt-2 font-mono text-[10px] uppercase tracking-widest"
+                style={{ padding: "10px 18px" }}
               >
                 <span>[Download CV]</span>
-                <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
-              </a>
+                <AnimateIcon animation="nudge-r">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </AnimateIcon>
+              </ThemeSpecularButton>
             </div>
           </div>
 
@@ -210,23 +244,33 @@ export default function Contact() {
                 />
               </div>
 
-              <button
+              <ThemeSpecularButton
                 type="submit"
+                variant={status === "success" ? "accent" : "glass"}
+                size="md"
+                autoAnimate={status === "idle"}
                 disabled={status === "sending" || status === "success"}
-                className={`mt-2 py-4 border font-mono text-xs uppercase tracking-widest font-bold transition-all duration-300 ${
-                  status === "sending"
-                    ? "bg-cardElevated border-borderDark text-mutedGray cursor-not-allowed"
-                    : status === "success"
-                    ? "bg-accent border-accent text-accentFg cursor-default"
-                    : "bg-cardElevated border-borderDark hover:border-accent text-foreground hover:text-accentFg hover:bg-accent"
-                }`}
+                className="mt-2 w-full font-mono text-xs uppercase tracking-widest font-bold"
+                style={{ padding: "16px 24px" }}
               >
-                {status === "sending"
-                  ? "TRANSMITTING..."
-                  : status === "success"
-                  ? "MESSAGE TRANSMITTED SUCCESSFULLY!"
-                  : "TRANSMIT MESSAGE"}
-              </button>
+                {status === "sending" ? (
+                  <span>TRANSMITTING...</span>
+                ) : status === "success" ? (
+                  <>
+                    <AnimateIcon animation="bounce">
+                      <Check className="w-4 h-4" />
+                    </AnimateIcon>
+                    <span>MESSAGE TRANSMITTED SUCCESSFULLY!</span>
+                  </>
+                ) : (
+                  <>
+                    <span>TRANSMIT MESSAGE</span>
+                    <AnimateIcon animation="nudge-r">
+                      <ArrowRight className="w-4 h-4" />
+                    </AnimateIcon>
+                  </>
+                )}
+              </ThemeSpecularButton>
             </form>
           </div>
 

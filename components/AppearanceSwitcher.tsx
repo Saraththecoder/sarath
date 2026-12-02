@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { AnimatedButton, AnimateIcon } from "@/components/animate-ui";
+import MobileGlassFloatingShell from "@/components/MobileGlassFloatingShell";
 import {
   THEME_PRESETS,
   THEME_STORAGE_KEY,
@@ -137,37 +139,42 @@ export default function AppearanceSwitcher() {
     <>
       {/* Floating Appearance Trigger Button */}
       <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50">
-        <button
-          ref={triggerRef}
-          type="button"
-          onClick={() => {
-            playFeedback("switch");
-            setIsOpen((prev) => !prev);
-          }}
-          aria-label="Toggle Appearance Theme Picker"
-          aria-expanded={isOpen}
-          className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
-            isOpen
-              ? "shadow-none translate-x-[4px] translate-y-[4px] border-accent"
-              : "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
-          } rounded-none transition-all duration-200 group`}
-        >
-          {isOpen ? (
-            <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-          ) : (
-            <div className="flex flex-col items-center justify-center">
-              <span
-                className="w-4 h-4 sm:w-5 sm:h-5 border border-foreground/40 block group-hover:scale-105 transition-transform"
-                style={{
-                  background: `linear-gradient(135deg, ${triggerSwatch[0]} 33.3%, ${triggerSwatch[1]} 33.3%, ${triggerSwatch[1]} 66.6%, ${triggerSwatch[2]} 66.6%)`,
-                }}
-              />
-              <span className="font-mono text-[6px] sm:text-[7px] leading-none text-mutedGray uppercase tracking-widest mt-1">
-                THEME
-              </span>
-            </div>
-          )}
-        </button>
+        <MobileGlassFloatingShell isActive={isOpen}>
+          <AnimatedButton
+            ref={triggerRef}
+            type="button"
+            withBurst
+            onClick={() => {
+              playFeedback("switch");
+              setIsOpen((prev) => !prev);
+            }}
+            aria-label="Toggle Appearance Theme Picker"
+            aria-expanded={isOpen}
+            className={`relative flex flex-col items-center justify-center w-full h-full sm:w-16 sm:h-16 bg-transparent sm:bg-background border-0 sm:border-2 sm:border-foreground ${
+              isOpen
+                ? "sm:shadow-none sm:translate-x-[4px] sm:translate-y-[4px] sm:border-accent"
+                : "sm:shadow-[4px_4px_0px_var(--accent)] sm:hover:shadow-none sm:hover:translate-x-[4px] sm:hover:translate-y-[4px]"
+            } rounded-2xl sm:rounded-none transition-[box-shadow,transform,border-color] duration-200 group`}
+          >
+            {isOpen ? (
+              <AnimateIcon animation="spin">
+                <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
+              </AnimateIcon>
+            ) : (
+              <div className="flex flex-col items-center justify-center">
+                <span
+                  className="w-4 h-4 sm:w-5 sm:h-5 border border-foreground/40 block group-hover:scale-105 transition-transform"
+                  style={{
+                    background: `linear-gradient(135deg, ${triggerSwatch[0]} 33.3%, ${triggerSwatch[1]} 33.3%, ${triggerSwatch[1]} 66.6%, ${triggerSwatch[2]} 66.6%)`,
+                  }}
+                />
+                <span className="font-mono text-[6px] sm:text-[7px] leading-none text-foreground sm:text-mutedGray uppercase tracking-widest mt-1">
+                  THEME
+                </span>
+              </div>
+            )}
+          </AnimatedButton>
+        </MobileGlassFloatingShell>
       </div>
 
       {/* Appearance Picker Panel */}
@@ -175,12 +182,13 @@ export default function AppearanceSwitcher() {
         {isOpen && (
           <motion.div
             ref={panelRef}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-label="Appearance Theme Settings"
+            style={{ transformOrigin: "bottom left" }}
             className="fixed bottom-20 sm:bottom-24 left-4 sm:left-6 w-[calc(100vw-2rem)] sm:w-[460px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[calc(100dvh-8rem)] overflow-y-auto bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] p-4 sm:p-5 z-50 rounded-none"
           >
             {/* Header */}
@@ -198,11 +206,11 @@ export default function AppearanceSwitcher() {
               {THEME_PRESETS.map((preset) => {
                 const isSelected = activeTheme === preset.id;
                 return (
-                  <button
+                  <AnimatedButton
                     key={preset.id}
                     type="button"
                     onClick={() => handleSelectPreset(preset.id, preset.mode)}
-                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-all duration-150 ${
+                    className={`flex items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors duration-150 ${
                       isSelected
                         ? "border-2 border-accent bg-accent/10"
                         : "border border-borderDark bg-cardBg hover:border-foreground/50"
@@ -222,7 +230,7 @@ export default function AppearanceSwitcher() {
                     <span className="font-mono text-[10px] uppercase tracking-widest text-mutedGray shrink-0">
                       {preset.mode}
                     </span>
-                  </button>
+                  </AnimatedButton>
                 );
               })}
             </div>
@@ -287,28 +295,30 @@ export default function AppearanceSwitcher() {
                 FEEDBACK
               </span>
               <div className="flex items-center gap-2">
-                <button
+                <AnimatedButton
                   type="button"
+                  withBurst
                   onClick={handleToggleSound}
-                  className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors ${
+                  className={`relative px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                     soundOn
                       ? "border-accent bg-accent/10 text-accent font-bold"
                       : "border-borderDark bg-cardBg text-mutedGray hover:text-foreground"
                   }`}
                 >
                   SOUND: {soundOn ? "ON" : "OFF"}
-                </button>
-                <button
+                </AnimatedButton>
+                <AnimatedButton
                   type="button"
+                  withBurst
                   onClick={handleToggleHaptic}
-                  className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors ${
+                  className={`relative px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                     hapticOn
                       ? "border-accent bg-accent/10 text-accent font-bold"
                       : "border-borderDark bg-cardBg text-mutedGray hover:text-foreground"
                   }`}
                 >
                   HAPTICS: {hapticOn ? "ON" : "OFF"}
-                </button>
+                </AnimatedButton>
               </div>
             </div>
           </motion.div>

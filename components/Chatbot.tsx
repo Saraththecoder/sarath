@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight, Terminal } from "lucide-react";
 import Image from "next/image";
 import { playFeedback } from "@/lib/feedback";
+import { AnimatedButton, AnimateIcon } from "@/components/animate-ui";
+import ThemeSpecularButton from "@/components/ThemeSpecularButton";
+import MobileGlassFloatingShell from "@/components/MobileGlassFloatingShell";
 
 interface Message {
   id: string;
@@ -197,44 +200,50 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* Floating Toggle Button (Neo-Brutalist Shadow Press) */}
+      {/* Floating Toggle Button (Neo-Brutalist on Desktop / GlassSurface on Mobile) */}
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
-        <motion.button
-          onClick={handleToggle}
-          className={`flex flex-col items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-background border-2 border-foreground ${
-            isOpen 
-              ? "shadow-none translate-x-[4px] translate-y-[4px] border-accent animate-none" 
-              : "shadow-[4px_4px_0px_var(--accent)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]"
-          } rounded-none transition-all duration-200 relative group`}
-          aria-label="Toggle Chatbot"
-        >
-          {isOpen ? (
-            <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-          ) : (
-            <div className="flex flex-col items-center justify-center">
-              <Image
-                src="/chatbot.png"
-                alt="AI Chatbot Icon"
-                width={20}
-                height={20}
-                className="w-4 h-4 sm:w-5 sm:h-5 object-contain filter group-hover:scale-105 transition-transform"
-              />
-              <span className="font-mono text-[6px] sm:text-[7px] leading-none text-mutedGray uppercase tracking-widest mt-1">
-                AGENT
-              </span>
-            </div>
-          )}
-        </motion.button>
+        <MobileGlassFloatingShell isActive={isOpen}>
+          <AnimatedButton
+            withBurst
+            onClick={handleToggle}
+            className={`relative flex flex-col items-center justify-center w-full h-full sm:w-16 sm:h-16 bg-transparent sm:bg-background border-0 sm:border-2 sm:border-foreground ${
+              isOpen 
+                ? "sm:shadow-none sm:translate-x-[4px] sm:translate-y-[4px] sm:border-accent animate-none" 
+                : "sm:shadow-[4px_4px_0px_var(--accent)] sm:hover:shadow-none sm:hover:translate-x-[4px] sm:hover:translate-y-[4px]"
+            } rounded-2xl sm:rounded-none transition-[box-shadow,transform,border-color] duration-200 group`}
+            aria-label="Toggle Chatbot"
+          >
+            {isOpen ? (
+              <AnimateIcon animation="spin">
+                <X className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
+              </AnimateIcon>
+            ) : (
+              <div className="flex flex-col items-center justify-center">
+                <Image
+                  src="/chatbot.png"
+                  alt="AI Chatbot Icon"
+                  width={20}
+                  height={20}
+                  className="w-4 h-4 sm:w-5 sm:h-5 object-contain filter group-hover:scale-105 transition-transform"
+                />
+                <span className="font-mono text-[6px] sm:text-[7px] leading-none text-foreground sm:text-mutedGray uppercase tracking-widest mt-1">
+                  AGENT
+                </span>
+              </div>
+            )}
+          </AnimatedButton>
+        </MobileGlassFloatingShell>
       </div>
 
       {/* Chat Window Panel - Neo-Brutalist Code Editor HUD */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 24, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: "bottom right" }}
             className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[420px] h-[min(500px,calc(100dvh-6.5rem))] sm:h-[min(550px,calc(100dvh-8rem))] bg-background border-2 border-foreground shadow-[8px_8px_0px_var(--accent)] z-50 flex flex-col overflow-hidden rounded-none"
           >
             {/* Retro Moving Scanline Overlay */}
@@ -268,12 +277,16 @@ export default function Chatbot() {
                 </div>
 
                 <div className="flex gap-4">
-                  <button
+                  <ThemeSpecularButton
+                    variant="accent"
+                    size="sm"
+                    autoAnimate
                     onClick={() => setShowVideo(false)}
-                    className="px-4 py-2.5 border-2 border-foreground bg-accent text-accentFg font-mono text-xs uppercase tracking-widest font-black transition-all hover:bg-transparent hover:text-accent w-full text-center"
+                    className="w-full font-mono text-xs uppercase tracking-widest font-black text-center"
+                    style={{ padding: "11px 16px" }}
                   >
                     [ Skip Playback ]
-                  </button>
+                  </ThemeSpecularButton>
                 </div>
               </div>
             ) : (
@@ -296,12 +309,15 @@ export default function Chatbot() {
                         SKB_ASSISTANT_v2.0
                       </span>
                     </div>
-                    <button
+                    <AnimatedButton
                       onClick={() => setIsOpen(false)}
+                      aria-label="Close Chatbot"
                       className="text-mutedGray hover:text-foreground transition-colors p-1 border border-transparent hover:border-borderDark"
                     >
-                      <X className="w-4 h-4" />
-                    </button>
+                      <AnimateIcon animation="spin">
+                        <X className="w-4 h-4" />
+                      </AnimateIcon>
+                    </AnimatedButton>
                   </div>
                   
                   {/* Asymmetrical Tab */}
@@ -374,14 +390,14 @@ export default function Chatbot() {
                 {/* Quick Suggestions Chips (Arcade syntax brackets) */}
                 <div className="px-4 py-3 bg-cardElevated border-t-2 border-foreground flex flex-wrap gap-2 justify-center shrink-0 z-10">
                   {suggestions.map((sug) => (
-                    <button
+                    <AnimatedButton
                       key={sug}
                       onClick={() => selectSuggestion(sug)}
                       disabled={isTyping}
-                      className="px-2.5 py-1.5 border border-borderDark hover:border-accent hover:text-accent text-[9px] font-mono bg-background text-foreground transition-all duration-300 disabled:opacity-40 disabled:pointer-events-none uppercase"
+                      className="px-2.5 py-1.5 border border-borderDark hover:border-accent hover:text-accent text-[9px] font-mono bg-background text-foreground transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none uppercase"
                     >
                       [{sug.toLowerCase()}.js]
-                    </button>
+                    </AnimatedButton>
                   ))}
                 </div>
 
@@ -402,13 +418,16 @@ export default function Chatbot() {
                     autoCapitalize="off"
                     spellCheck={false}
                   />
-                  <button
+                  <AnimatedButton
                     onClick={() => handleSendMessage(input)}
                     disabled={isTyping || !input.trim()}
+                    aria-label="Send message"
                     className="text-mutedGray hover:text-accent disabled:opacity-30 disabled:hover:text-mutedGray transition-colors p-1.5"
                   >
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                    <AnimateIcon animation="nudge-r">
+                      <ArrowRight className="w-4 h-4" />
+                    </AnimateIcon>
+                  </AnimatedButton>
                 </div>
               </>
             )}

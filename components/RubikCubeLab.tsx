@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import BlurText from "@/components/BlurText";
 
 type FaceName = "U" | "D" | "F" | "B" | "L" | "R";
 
@@ -71,12 +72,18 @@ export default function RubikCubeLab() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2
+            <BlurText
+              as="h2"
               data-velocity-skew
+              text="HOBBIES & CRAFT"
+              animateBy="words"
+              direction="bottom"
+              delay={90}
+              stepDuration={0.32}
+              blur={10}
+              distance={32}
               className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
-            >
-              HOBBIES &amp; CRAFT
-            </h2>
+            />
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
             <span className="font-mono text-xs uppercase text-accent tracking-[0.2em] font-semibold shrink-0">
               3D INTERACTIVE MODELS

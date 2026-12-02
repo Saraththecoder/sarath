@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { playFeedback } from "@/lib/feedback";
+import BlurText from "@/components/BlurText";
 import { 
   Trophy, 
   Terminal, 
@@ -441,9 +442,17 @@ export default function RoadTripJourney() {
         <div className="w-full flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-3 sm:pb-4 z-20 shrink-0">
           <div className="flex items-center gap-3">
             <span className="font-mono text-sm tracking-widest text-accent font-bold">04 //</span>
-            <h2 className="font-syne font-extrabold text-lg md:text-xl uppercase tracking-tight text-foreground">
-              AUTOMATED TIMEWAY
-            </h2>
+            <BlurText
+              as="h2"
+              text="AUTOMATED TIMEWAY"
+              animateBy="words"
+              direction="bottom"
+              delay={75}
+              stepDuration={0.28}
+              blur={8}
+              distance={20}
+              className="font-syne font-extrabold text-lg md:text-xl uppercase tracking-tight text-foreground"
+            />
           </div>
 
           <div className="flex items-center gap-6 font-mono text-[10px] text-mutedGray uppercase">
@@ -523,9 +532,19 @@ export default function RoadTripJourney() {
                         </div>
 
                         <div className="flex flex-col gap-0.5">
-                          <h4 className="font-syne font-extrabold text-foreground text-base uppercase tracking-tight leading-tight">
-                            {MILESTONES_DATA[activeIdx].title}
-                          </h4>
+                          <BlurText
+                            key={`milestone-title-${activeIdx}`}
+                            trigger="load"
+                            as="h4"
+                            text={MILESTONES_DATA[activeIdx].title}
+                            animateBy="words"
+                            direction="bottom"
+                            delay={40}
+                            stepDuration={0.22}
+                            blur={6}
+                            distance={14}
+                            className="font-syne font-extrabold text-foreground text-base uppercase tracking-tight leading-tight"
+                          />
                           <span className="font-mono text-[9px] uppercase tracking-wider font-bold" style={{ color: MILESTONES_DATA[activeIdx].color }}>
                             {MILESTONES_DATA[activeIdx].org}
                           </span>

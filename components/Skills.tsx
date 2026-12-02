@@ -6,6 +6,8 @@ import { Award, CheckCircle, Monitor, Cpu, Database, Palette, Cloud } from "luci
 import type { LucideIcon } from "lucide-react";
 import { certificationsData } from "@/lib/data";
 import { playFeedback } from "@/lib/feedback";
+import { AnimateIcon } from "@/components/animate-ui";
+import BlurText from "@/components/BlurText";
 
 // Proficiency percentages for skill bars
 const PROFICIENCY: Record<string, number> = {
@@ -143,12 +145,18 @@ export default function Skills() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2
+            <BlurText
+              as="h2"
               data-velocity-skew
+              text="DEVELOPER STACK"
+              animateBy="words"
+              direction="bottom"
+              delay={90}
+              stepDuration={0.32}
+              blur={10}
+              distance={32}
               className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
-            >
-              DEVELOPER STACK
-            </h2>
+            />
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
             <span className="font-mono text-xs uppercase text-accent tracking-[0.2em] font-semibold shrink-0">
               SOLAR ARCHITECTURE
@@ -627,14 +635,17 @@ export default function Skills() {
               >
                 <motion.div
                   whileHover={{ x: 6, borderColor: "var(--accent)" }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between border border-borderDark bg-cardBg/40 p-6 hover:bg-cardBg relative group transition-all duration-300 hover:shadow-[0_0_20px_rgb(var(--accent-rgb)/0.08)] cursor-pointer"
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between border border-borderDark bg-cardBg/40 p-6 hover:bg-cardBg relative group transition-shadow duration-200 hover:shadow-[0_0_20px_rgb(var(--accent-rgb)/0.08)] cursor-pointer"
                 >
                   {/* Left accent bar */}
-                  <div className="absolute top-0 bottom-0 left-0 w-[2px] h-0 bg-accent transition-all duration-300 group-hover:h-full" />
+                  <div className="absolute top-0 bottom-0 left-0 w-[2px] h-0 bg-accent transition-[height] duration-300 group-hover:h-full" />
 
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 border border-borderDark bg-background flex items-center justify-center text-accent shrink-0 group-hover:border-accent transition-colors duration-300">
-                      <Award className="w-5 h-5" />
+                    <div className="w-10 h-10 border border-borderDark bg-background flex items-center justify-center text-accent shrink-0 group-hover:border-accent transition-colors duration-200">
+                      <AnimateIcon animation="bounce">
+                        <Award className="w-5 h-5" />
+                      </AnimateIcon>
                     </div>
                     <div className="flex flex-col gap-1">
                       <span className="font-mono text-[8px] text-accent tracking-widest uppercase font-bold">

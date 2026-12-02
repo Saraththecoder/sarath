@@ -6,6 +6,9 @@ import { ArrowUpRight, Play, Cpu } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projectsData } from "@/lib/data";
+import { AnimatedLinkButton, AnimateIcon } from "@/components/animate-ui";
+import ElectricBorder from "@/components/ElectricBorder";
+import BlurText from "@/components/BlurText";
 
 // Register GSAP ScrollTrigger
 if (typeof window !== "undefined") {
@@ -96,6 +99,14 @@ const projectAccentBgs = {
   "sakhi": "bg-pink-500/10 border-pink-500/25 text-pink-500",
 } as const;
 
+const projectElectricColors: Record<string, string> = {
+  "aits-canteen": "#E50914",
+  "fitstreak": "#10B981",
+  "mantra": "#A855F7",
+  "fraudshield-ai": "#3B82F6",
+  "sakhi": "#EC4899",
+};
+
 // Sprocket pattern configuration (35mm film edge sprockets)
 const sprocketStyle = {
   backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='12' viewBox='0 0 24 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='6' y='2' width='12' height='8' rx='1.5' fill='%23808080' fill-opacity='0.3'/%3E%3C/svg%3E")`,
@@ -108,6 +119,28 @@ export default function Projects() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [isLightTheme, setIsLightTheme] = useState(false);
+
+  useEffect(() => {
+    const syncViewport = () => setIsDesktop(window.innerWidth >= 1024);
+    const syncTheme = () => {
+      setIsLightTheme(
+        document.documentElement.dataset.themeMode === "light" ||
+          document.documentElement.style.colorScheme === "light"
+      );
+    };
+
+    syncViewport();
+    syncTheme();
+
+    window.addEventListener("resize", syncViewport);
+    window.addEventListener("portfolio-theme-change", syncTheme);
+    return () => {
+      window.removeEventListener("resize", syncViewport);
+      window.removeEventListener("portfolio-theme-change", syncTheme);
+    };
+  }, []);
 
   // Render high-fidelity custom visual widget for each project theme
   const renderProjectVisual = (id: string, isHovered: boolean) => {
@@ -421,9 +454,17 @@ export default function Projects() {
       >
         <div className="flex items-center gap-2">
           <span className="font-mono text-sm tracking-widest text-mutedGray">03 //</span>
-          <span className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold">
-            SELECTED WORK
-          </span>
+          <BlurText
+            as="span"
+            text="SELECTED WORK"
+            animateBy="chars"
+            direction="bottom"
+            delay={28}
+            stepDuration={0.24}
+            blur={6}
+            distance={14}
+            className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold"
+          />
         </div>
         <div className="flex items-center gap-2 sm:gap-4 text-[9px] sm:text-xs font-mono text-mutedGray">
           <span>SCROLL TO RIDE FILM</span>
@@ -449,14 +490,29 @@ export default function Projects() {
             const accentBorderClass = projectAccentColors[project.id as keyof typeof projectAccentColors] || "";
             const accentTextClass = projectAccentTexts[project.id as keyof typeof projectAccentTexts] || "";
             const accentBgClass = projectAccentBgs[project.id as keyof typeof projectAccentBgs] || "";
+            const electricColor = projectElectricColors[project.id] || "#E50914";
 
             return (
-              <div
+              <ElectricBorder
                 key={project.id}
-                className={`project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[min(450px,62dvh)] sm:h-[min(470px,60dvh)] lg:h-[52vh] lg:min-h-[380px] flex-shrink-0 flex flex-col lg:flex-row border border-borderDark lg:border-x lg:border-y-0 bg-cardBg relative overflow-hidden rounded-xl lg:rounded-none transition-all duration-500 ease-out ${accentBorderClass}`}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
+                color={electricColor}
+                speed={isHovered ? 1.3 : 0.9}
+                chaos={0.45}
+                spread={0.45}
+                thickness={1.4}
+                strands={3}
+                glow={0.55}
+                intensity={isHovered ? 1.1 : 0.78}
+                arcs={isHovered ? 1.8 : 0.8}
+                borderRadius={isDesktop ? 0 : 12}
+                theme={isLightTheme ? "light" : "dark"}
+                className="project-card w-[88vw] sm:w-[80vw] lg:w-[70vw] max-w-[850px] h-[min(450px,62dvh)] sm:h-[min(470px,60dvh)] lg:h-[52vh] lg:min-h-[380px] flex-shrink-0"
               >
+                <div
+                  className={`w-full h-full flex flex-col lg:flex-row border border-borderDark/60 lg:border-x lg:border-y-0 bg-cardBg relative z-0 overflow-hidden rounded-xl lg:rounded-none transition-shadow duration-500 ease-out ${accentBorderClass}`}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                >
                 {/* Left Side: Custom Animated Graphics Widget */}
                 <div className="w-full h-[40%] sm:h-[42%] lg:w-1/2 lg:h-full bg-cardElevated/50 relative flex items-center justify-center border-b lg:border-b-0 lg:border-r border-borderDark/40 overflow-hidden">
                   {/* Film metadata details */}
@@ -484,9 +540,17 @@ export default function Projects() {
                     </span>
                     
                     {/* Project Title */}
-                    <h3 className="font-syne font-extrabold text-xl sm:text-2xl lg:text-3.5xl uppercase tracking-tight text-foreground mb-2 sm:mb-3 leading-none group-hover:translate-x-1 transition-transform duration-300">
-                      {project.name}
-                    </h3>
+                    <BlurText
+                      as="h3"
+                      text={project.name}
+                      animateBy="words"
+                      direction="bottom"
+                      delay={60}
+                      stepDuration={0.28}
+                      blur={8}
+                      distance={18}
+                      className="font-syne font-extrabold text-xl sm:text-2xl lg:text-3.5xl uppercase tracking-tight text-foreground mb-2 sm:mb-3 leading-none group-hover:translate-x-1 transition-transform duration-300"
+                    />
                     
                     {/* Description text */}
                     <p className="font-mono text-[10px] sm:text-xs text-mutedGray uppercase tracking-wider leading-relaxed mb-2 sm:mb-4 max-w-md line-clamp-3 lg:line-clamp-none">
@@ -513,18 +577,22 @@ export default function Projects() {
                       <span className="font-mono text-[10px] text-mutedGray/80">REEL FRAME {project.number}</span>
                       
                       <MagneticButton>
-                        <a
+                        <AnimatedLinkButton
                           href={project.link}
-                          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-borderDark bg-background hover:bg-foreground hover:text-background transition-all duration-300 group/btn"
+                          hoverLift={false}
+                          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-borderDark bg-background hover:bg-foreground hover:text-background transition-colors duration-200 group/btn"
                         >
                           <span className="font-mono text-[9px] tracking-wider uppercase font-bold">VIEW CASE</span>
-                          <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </a>
+                          <AnimateIcon animation="nudge-tr">
+                            <ArrowUpRight className="w-3 h-3" />
+                          </AnimateIcon>
+                        </AnimatedLinkButton>
                       </MagneticButton>
                     </div>
                   </div>
                 </div>
               </div>
+              </ElectricBorder>
             );
           })}
           

@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, FileText } from "lucide-react";
+import { AnimateIcon } from "@/components/animate-ui";
+import ThemeSpecularButton from "@/components/ThemeSpecularButton";
+import BlurText from "@/components/BlurText";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -12,6 +15,7 @@ export default function Hero() {
   const subtitleRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [splashReady, setSplashReady] = useState(false);
 
   // Three.js Interactive 3D Wireframe Topographic Ripple
   useEffect(() => {
@@ -274,7 +278,6 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       gsap.set([titleLine1Ref.current, titleLine2Ref.current], { y: 150, opacity: 0 });
-      gsap.set(subtitleRef.current, { y: 30, opacity: 0 });
       gsap.set(ctaRef.current, { y: 20, opacity: 0 });
       gsap.set(scrollRef.current, { opacity: 0 });
     }, containerRef);
@@ -285,6 +288,7 @@ export default function Hero() {
       if (fallbackTimer !== undefined) {
         window.clearTimeout(fallbackTimer);
       }
+      setSplashReady(true);
 
       ctx.add(() => {
         const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: delaySec });
@@ -295,12 +299,6 @@ export default function Hero() {
           duration: 1.2,
           stagger: 0.15,
         });
-
-        tl.to(
-          subtitleRef.current,
-          { y: 0, opacity: 1, duration: 0.8 },
-          "-=0.6"
-        );
 
         tl.to(
           ctaRef.current,
@@ -371,29 +369,54 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div ref={subtitleRef} className="mb-10 max-w-xl">
-          <p className="font-mono text-base md:text-lg tracking-wide text-mutedGray uppercase">
-            Frontend Developer <span className="text-accent">&middot;</span> UI/UX Designer <span className="text-accent">&middot;</span> AI/ML Student
-          </p>
+        <div ref={subtitleRef} className="mb-10 max-w-xl min-h-[1.75rem]">
+          {splashReady && (
+            <BlurText
+              as="p"
+              trigger="load"
+              text="Frontend Developer · UI/UX Designer · AI/ML Student"
+              animateBy="words"
+              direction="bottom"
+              delay={55}
+              stepDuration={0.28}
+              blur={8}
+              distance={18}
+              className="font-mono text-base md:text-lg tracking-wide text-mutedGray uppercase"
+            />
+          )}
         </div>
 
         {/* CTAs */}
         <div ref={ctaRef} className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
-          <a
-            href="#projects"
-            className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3.5 sm:py-4 bg-accent text-accentFg font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold border border-accent hover:bg-transparent hover:text-accent transition-colors duration-300 group whitespace-nowrap"
+          <ThemeSpecularButton
+            variant="accent"
+            size="md"
+            autoAnimate
+            onClick={() => {
+              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="w-full sm:w-auto font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold whitespace-nowrap"
+            style={{ padding: "14px 24px" }}
           >
             <span>View Work</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </a>
-          <a
-            href="/Sarath Kumar Bhasa.docx"
-            target="_blank"
-            className="flex items-center justify-center gap-2 px-4 sm:px-8 py-3.5 sm:py-4 bg-transparent text-foreground font-mono text-xs sm:text-sm uppercase tracking-wider border border-borderDark hover:border-accent hover:text-accent transition-colors duration-300 whitespace-nowrap"
+            <AnimateIcon animation="nudge-tr">
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </AnimateIcon>
+          </ThemeSpecularButton>
+          <ThemeSpecularButton
+            variant="glass"
+            size="md"
+            onClick={() => {
+              window.open("/Sarath Kumar Bhasa.docx", "_blank", "noopener,noreferrer");
+            }}
+            className="w-full sm:w-auto font-mono text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap"
+            style={{ padding: "14px 24px" }}
           >
             <span>Download CV</span>
-            <FileText className="w-4 h-4 shrink-0" />
-          </a>
+            <AnimateIcon animation="float">
+              <FileText className="w-4 h-4 shrink-0" />
+            </AnimateIcon>
+          </ThemeSpecularButton>
         </div>
       </div>
 

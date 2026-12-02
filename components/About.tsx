@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, Terminal, Users, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
 import { playFeedback } from "@/lib/feedback";
+import { AnimatedButton, AnimateIcon } from "@/components/animate-ui";
+import BlurText from "@/components/BlurText";
 
 // Count-up helper component that animates when entering the viewport
 function Counter({
@@ -128,12 +130,18 @@ export default function About() {
           </div>
 
           <div className="lg:col-span-9 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h2
+            <BlurText
+              as="h2"
               data-velocity-skew
+              text="WHO I AM"
+              animateBy="words"
+              direction="bottom"
+              delay={90}
+              stepDuration={0.32}
+              blur={10}
+              distance={32}
               className="font-syne font-extrabold text-4xl sm:text-5xl md:text-7xl leading-none uppercase text-foreground tracking-tight will-change-transform"
-            >
-              WHO I AM
-            </h2>
+            />
             <div className="h-[2px] flex-grow bg-borderDark mx-4 mb-3 hidden md:block" />
             <span className="font-mono text-xs uppercase text-accent tracking-[0.2em] font-semibold shrink-0">
               SARATH KUMAR BHASA
@@ -219,30 +227,51 @@ export default function About() {
               <span className="font-mono text-[10px] uppercase tracking-widest text-accent font-bold">
                 BRIEF STATEMENT
               </span>
-              <p className="font-mono text-lg md:text-xl text-foreground font-medium uppercase tracking-wide leading-snug">
-                I bridge the gap between high-level machine learning engines and polished, pixel-perfect frontend experiences.
-              </p>
+              <BlurText
+                as="p"
+                text="I bridge the gap between high-level machine learning engines and polished, pixel-perfect frontend experiences."
+                animateBy="words"
+                direction="bottom"
+                delay={35}
+                stepDuration={0.28}
+                blur={8}
+                distance={20}
+                className="font-mono text-lg md:text-xl text-foreground font-medium uppercase tracking-wide leading-snug"
+              />
             </div>
 
             {/* Interactive Tab bar */}
             <div className="flex flex-col gap-6">
               <div className="flex flex-wrap gap-2 border-b border-borderDark pb-2">
-                {(Object.keys(tabContent) as TabType[]).map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => {
-                      playFeedback("switch");
-                      setActiveTab(tab);
-                    }}
-                    className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all duration-300 relative border ${
-                      activeTab === tab
-                        ? "bg-accent border-accent text-accentFg font-semibold"
-                        : "border-borderDark hover:border-accent/60 text-mutedGray hover:text-foreground"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
+                {(Object.keys(tabContent) as TabType[]).map((tab) => {
+                  const isSelected = activeTab === tab;
+                  return (
+                    <AnimatedButton
+                      key={tab}
+                      onClick={() => {
+                        playFeedback("switch");
+                        setActiveTab(tab);
+                      }}
+                      className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors duration-200 relative border flex items-center gap-2 ${
+                        isSelected
+                          ? "border-accent text-accentFg font-semibold"
+                          : "border-borderDark hover:border-accent/60 text-mutedGray hover:text-foreground"
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="about-active-tab"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 bg-accent -z-0"
+                        />
+                      )}
+                      <AnimateIcon animation="bounce" className="relative z-10 inline-flex items-center">
+                        {tabContent[tab].icon}
+                      </AnimateIcon>
+                      <span className="relative z-10">{tab}</span>
+                    </AnimatedButton>
+                  );
+                })}
               </div>
 
               {/* Animating tab content container */}
@@ -258,14 +287,34 @@ export default function About() {
                   >
                     <div className="flex items-center gap-2 text-accent font-semibold">
                       {tabContent[activeTab].icon}
-                      <h3 className="font-syne font-extrabold text-sm uppercase tracking-wider">
-                        {tabContent[activeTab].title}
-                      </h3>
+                      <BlurText
+                        key={`title-${activeTab}`}
+                        trigger="load"
+                        as="h3"
+                        text={tabContent[activeTab].title}
+                        animateBy="words"
+                        direction="bottom"
+                        delay={45}
+                        stepDuration={0.24}
+                        blur={6}
+                        distance={14}
+                        className="font-syne font-extrabold text-sm uppercase tracking-wider"
+                      />
                     </div>
 
-                    <p className="font-mono text-xs uppercase tracking-wider text-mutedGray leading-relaxed">
-                      {tabContent[activeTab].bio}
-                    </p>
+                    <BlurText
+                      key={`bio-${activeTab}`}
+                      trigger="load"
+                      as="p"
+                      text={tabContent[activeTab].bio}
+                      animateBy="words"
+                      direction="bottom"
+                      delay={18}
+                      stepDuration={0.2}
+                      blur={6}
+                      distance={14}
+                      className="font-mono text-xs uppercase tracking-wider text-mutedGray leading-relaxed"
+                    />
 
                     <ul className="flex flex-col gap-2.5 mt-2">
                       {tabContent[activeTab].bullets.map((bullet, idx) => (

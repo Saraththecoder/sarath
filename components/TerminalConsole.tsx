@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Terminal as TerminalIcon, Command, ArrowRight } from "lucide-react";
 import { playFeedback } from "@/lib/feedback";
+import { AnimatedButton, AnimateIcon } from "@/components/animate-ui";
+import BlurText from "@/components/BlurText";
 
 interface HistoryItem {
   command: string;
@@ -195,9 +197,17 @@ export default function TerminalConsole() {
         {/* Section Header */}
         <div className="flex items-center gap-2">
           <span className="font-mono text-sm tracking-widest text-mutedGray">05.5 //</span>
-          <span className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold">
-            INTERACTIVE SYSTEM CONSOLE
-          </span>
+          <BlurText
+            as="span"
+            text="INTERACTIVE SYSTEM CONSOLE"
+            animateBy="words"
+            direction="bottom"
+            delay={55}
+            stepDuration={0.25}
+            blur={6}
+            distance={16}
+            className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold"
+          />
         </div>
 
         {/* Terminal Window */}
@@ -258,12 +268,15 @@ export default function TerminalConsole() {
               autoCapitalize="off"
               spellCheck={false}
             />
-            <button 
+            <AnimatedButton 
               onClick={() => handleCommand(input)}
+              aria-label="Run command"
               className="text-mutedGray hover:text-accent transition-colors p-1"
             >
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <AnimateIcon animation="nudge-r">
+                <ArrowRight className="w-4 h-4" />
+              </AnimateIcon>
+            </AnimatedButton>
           </div>
         </div>
 
@@ -274,13 +287,14 @@ export default function TerminalConsole() {
           </span>
           <div className="flex flex-wrap justify-center gap-3">
             {["about", "skills", "projects", "contact", "secret", "clear"].map((cmd) => (
-              <button
+              <AnimatedButton
                 key={cmd}
+                hoverLift
                 onClick={() => executeQuickCommand(cmd)}
-                className="px-4 py-2 border border-borderDark bg-cardBg text-foreground font-mono text-xs uppercase hover:bg-accent hover:border-accent hover:text-background transition-all"
+                className="px-4 py-2 border border-borderDark bg-cardBg text-foreground font-mono text-xs uppercase hover:bg-accent hover:border-accent hover:text-background transition-colors duration-200"
               >
                 [{cmd}]
-              </button>
+              </AnimatedButton>
             ))}
           </div>
         </div>
