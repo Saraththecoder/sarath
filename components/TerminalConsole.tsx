@@ -1,18 +1,57 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Terminal as TerminalIcon, Command, ArrowRight } from "lucide-react";
+import {
+  Terminal as TerminalIcon,
+  Command,
+  FileText,
+  FolderGit2,
+  Cpu,
+  Mail,
+  User,
+} from "lucide-react";
 import { playFeedback } from "@/lib/feedback";
-import { AnimatedButton, AnimateIcon } from "@/components/animate-ui";
+import { AnimatedButton } from "@/components/animate-ui";
 import BlurText from "@/components/BlurText";
+import PromptBar, {
+  type PromptCommand,
+  type PromptModel,
+  type PromptSendMeta,
+  type PromptSource,
+} from "@/components/PromptBar";
+import { useThemeColors } from "@/lib/useThemeColors";
 
 interface HistoryItem {
   command: string;
+  meta?: string;
   output: React.ReactNode;
 }
 
+const CONSOLE_SOURCES: PromptSource[] = [
+  { key: "about", name: "About", description: "Academic & leadership profile", icon: User },
+  { key: "skills", name: "Skills", description: "Frontend, AI/ML & cloud stack", icon: Cpu },
+  { key: "projects", name: "Projects", description: "Featured builds & hackathons", icon: FolderGit2 },
+  { key: "contact", name: "Contact", description: "Email, LinkedIn & GitHub", icon: Mail },
+  { key: "resume", name: "Resume", description: "Sarath Kumar Bhasa CV (.docx)", icon: FileText },
+];
+
+const CONSOLE_COMMANDS: PromptCommand[] = [
+  { key: "help", name: "/help", description: "List all available console commands" },
+  { key: "about", name: "/about", description: "Statement of purpose & focus" },
+  { key: "skills", name: "/skills", description: "Overview of technical toolchain" },
+  { key: "projects", name: "/projects", description: "Top-tier digital releases" },
+  { key: "contact", name: "/contact", description: "Get in touch & social connections" },
+  { key: "secret", name: "/secret", description: "Encrypted internship report" },
+  { key: "clear", name: "/clear", description: "Purge console history" },
+];
+
+const CONSOLE_MODELS: PromptModel[] = [
+  { key: "skb-os", name: "SKB-OS v1", tag: "Console" },
+  { key: "ml-core", name: "ML-Core", tag: "Neural" },
+];
+
 export default function TerminalConsole() {
-  const [input, setInput] = useState("");
+  const colors = useThemeColors();
   const [history, setHistory] = useState<HistoryItem[]>([
     {
       command: "welcome",
@@ -22,7 +61,7 @@ export default function TerminalConsole() {
             <TerminalIcon className="w-4 h-4" />
             SARATH KUMAR BHASA -- INTERACTIVE CONSOLE v1.0.0
           </p>
-          <p>TYPE A COMMAND OR CLICK A BUTTON BELOW TO COMMENCE INTERACTION.</p>
+          <p>TYPE A COMMAND, USE / FOR COMMANDS, @ FOR CONTEXT, OR CLICK A TAG BELOW.</p>
           <p className="mt-1">TYPE <span className="text-foreground underline">help</span> FOR A LIST OF VALID COMMANDS.</p>
         </div>
       ),
@@ -30,7 +69,6 @@ export default function TerminalConsole() {
   ]);
 
   const consoleBodyRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     if (consoleBodyRef.current) {
@@ -45,25 +83,39 @@ export default function TerminalConsole() {
     scrollToBottom();
   }, [history]);
 
-  const focusInput = () => {
-    inputRef.current?.focus();
-  };
+  const handleCommand = (cmdText: string, meta?: PromptSendMeta) => {
+    const raw = cmdText.trim();
+    if (!raw) return;
 
-  const handleCommand = (cmdText: string) => {
-    const trimmedCmd = cmdText.trim().toLowerCase();
-    if (!trimmedCmd) return;
+    const normalized = raw.toLowerCase();
+    const firstToken = normalized.replace(/^[/@]+/, "").split(/\s+/)[0];
+    const resolvedCmd =
+      firstToken === "resume" || normalized.includes("@resume")
+        ? "resume"
+        : ["help", "about", "skills", "projects", "contact", "secret", "clear"].includes(firstToken)
+        ? firstToken
+        : normalized.includes("@about")
+        ? "about"
+        : normalized.includes("@skills")
+        ? "skills"
+        : normalized.includes("@projects")
+        ? "projects"
+        : normalized.includes("@contact")
+        ? "contact"
+        : firstToken;
 
     let output: React.ReactNode = "";
 
-    switch (trimmedCmd) {
+    switch (resolvedCmd) {
       case "help":
         output = (
           <div className="flex flex-col gap-1 font-mono text-[11px] text-mutedGray uppercase">
-            <p className="text-foreground font-semibold">VALID COMMANDS:</p>
+            <p className="text-foreground font-semibold">VALID COMMANDS (OR TYPE /):</p>
             <p className="pl-4"><span className="text-accent">about</span>     - STATEMENT OF PURPOSE & FOCUS</p>
             <p className="pl-4"><span className="text-accent">skills</span>    - OVERVIEW OF TECHNICAL TOOLCHAIN</p>
             <p className="pl-4"><span className="text-accent">projects</span>  - TOP-TIER DIGITAL RELEASES</p>
             <p className="pl-4"><span className="text-accent">contact</span>   - GET IN TOUCH & SOCIAL CONNECTIONS</p>
+            <p className="pl-4"><span className="text-accent">resume</span>    - CREDENTIALS & CV LINK</p>
             <p className="pl-4"><span className="text-accent">secret</span>    - ENCRYPTED INTERNSHIP REPORT</p>
             <p className="pl-4"><span className="text-accent">clear</span>     - PURGE CONSOLE HISTORY</p>
           </div>
@@ -132,6 +184,23 @@ export default function TerminalConsole() {
         );
         break;
 
+      case "resume":
+        output = (
+          <div className="font-mono text-[11px] text-mutedGray uppercase leading-relaxed">
+            <p className="text-foreground font-semibold mb-1">CURRICULUM VITAE:</p>
+            <p>FILE: Sarath Kumar Bhasa.docx</p>
+            <a
+              href="/Sarath Kumar Bhasa.docx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-1.5 text-accent underline hover:text-foreground transition-colors"
+            >
+              [OPEN / DOWNLOAD CV]
+            </a>
+          </div>
+        );
+        break;
+
       case "secret":
         output = (
           <div className="font-mono text-[11px] border border-accent/40 bg-accent/5 p-4 uppercase leading-relaxed text-foreground">
@@ -151,41 +220,34 @@ export default function TerminalConsole() {
 
       case "clear":
         setHistory([]);
-        setInput("");
         return;
 
       default:
         playFeedback("error");
         output = (
           <p className="font-mono text-xs text-red-500 uppercase">
-            COMMAND NOT FOUND: &quot;{trimmedCmd}&quot;. TYPE &quot;help&quot; FOR OPTIONS.
+            COMMAND NOT FOUND: &quot;{normalized}&quot;. TYPE &quot;help&quot; OR &quot;/&quot; FOR OPTIONS.
           </p>
         );
     }
 
     if (
-      trimmedCmd === "help" ||
-      trimmedCmd === "about" ||
-      trimmedCmd === "skills" ||
-      trimmedCmd === "projects" ||
-      trimmedCmd === "contact" ||
-      trimmedCmd === "secret"
+      resolvedCmd === "help" ||
+      resolvedCmd === "about" ||
+      resolvedCmd === "skills" ||
+      resolvedCmd === "projects" ||
+      resolvedCmd === "contact" ||
+      resolvedCmd === "resume" ||
+      resolvedCmd === "secret"
     ) {
-      playFeedback(trimmedCmd === "secret" ? "success" : "send");
+      playFeedback(resolvedCmd === "secret" ? "success" : "send");
     }
 
-    setHistory((prev) => [...prev, { command: cmdText, output }]);
-    setInput("");
-  };
+    const metaLabel = meta?.model
+      ? `${meta.model.name} · ${meta.effort}`
+      : undefined;
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      handleCommand(input);
-    }
-  };
-
-  const executeQuickCommand = (cmd: string) => {
-    handleCommand(cmd);
+    setHistory((prev) => [...prev, { command: raw, meta: metaLabel, output }]);
   };
 
   return (
@@ -211,10 +273,9 @@ export default function TerminalConsole() {
         </div>
 
         {/* Terminal Window */}
-        <div 
+        <div
           data-curtain-reveal
-          onClick={focusInput}
-          className="w-full max-w-4xl mx-auto border border-borderDark bg-cardBg shadow-lg rounded-none overflow-hidden cursor-text"
+          className="w-full max-w-4xl mx-auto border border-borderDark bg-cardBg shadow-lg rounded-none overflow-visible"
         >
           {/* macOS-style Header */}
           <div className="w-full bg-cardElevated border-b border-borderDark px-4 py-3 flex items-center justify-between">
@@ -223,26 +284,33 @@ export default function TerminalConsole() {
               <div className="w-2.5 h-2.5 rounded-full bg-mutedGray/50" />
               <div className="w-2.5 h-2.5 rounded-full bg-borderDark" />
             </div>
-            
+
             <div className="flex items-center gap-1.5 font-mono text-[10px] text-mutedGray uppercase tracking-wider">
               <Command className="w-3 h-3" />
               <span>guest-session@skb-portfolio:~</span>
             </div>
 
-            <div className="w-10" /> {/* Spacer */}
+            <div className="w-10" />
           </div>
 
           {/* Terminal Console Output area */}
-          <div 
+          <div
             ref={consoleBodyRef}
             className="w-full h-64 sm:h-80 overflow-y-auto p-4 sm:p-6 flex flex-col gap-4"
           >
             {history.map((item, idx) => (
               <div key={idx} className="flex flex-col gap-1.5">
                 {item.command !== "welcome" && (
-                  <div className="flex items-center gap-2 font-mono text-xs flex-wrap">
-                    <span className="text-accent font-semibold">guest@skb-portfolio:~$</span>
-                    <span className="text-foreground font-medium break-all">{item.command}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-accent font-semibold">guest@skb-portfolio:~$</span>
+                      <span className="text-foreground font-medium break-all">{item.command}</span>
+                    </div>
+                    {item.meta && (
+                      <span className="text-[9px] text-mutedGray/70 uppercase tracking-widest">
+                        [{item.meta}]
+                      </span>
+                    )}
                   </div>
                 )}
                 <div>{item.output}</div>
@@ -250,33 +318,25 @@ export default function TerminalConsole() {
             ))}
           </div>
 
-          {/* Prompt input field */}
-          <div className="w-full bg-cardElevated border-t border-borderDark px-3 sm:px-6 py-3.5 sm:py-4 flex items-center gap-2">
-            <span className="font-mono text-[11px] sm:text-xs text-accent font-semibold shrink-0">
-              <span className="hidden sm:inline">guest@skb-portfolio:</span>~$
-            </span>
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="w-full bg-transparent border-none outline-none font-mono text-xs text-foreground placeholder-mutedGray/40 uppercase"
-              placeholder="TYPE COMMAND HERE..."
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="off"
-              spellCheck={false}
+          {/* React Bits PromptBar Composer */}
+          <div className="w-full bg-cardElevated border-t border-borderDark p-2.5 sm:p-3">
+            <PromptBar
+              width="100%"
+              radius={6}
+              maxRows={3}
+              placeholder="Type a command, / for slash menu, or @ for sections..."
+              sources={CONSOLE_SOURCES}
+              commands={CONSOLE_COMMANDS}
+              models={CONSOLE_MODELS}
+              defaultModel="skb-os"
+              efforts={["Fast", "Std", "Deep", "Max"]}
+              defaultEffort="Std"
+              background={colors.background}
+              color={colors.foreground}
+              menuBackground={colors.cardBg}
+              sparkColor={colors.accent}
+              onSend={(text, meta) => handleCommand(text, meta)}
             />
-            <AnimatedButton 
-              onClick={() => handleCommand(input)}
-              aria-label="Run command"
-              className="text-mutedGray hover:text-accent transition-colors p-1"
-            >
-              <AnimateIcon animation="nudge-r">
-                <ArrowRight className="w-4 h-4" />
-              </AnimateIcon>
-            </AnimatedButton>
           </div>
         </div>
 
@@ -290,7 +350,7 @@ export default function TerminalConsole() {
               <AnimatedButton
                 key={cmd}
                 hoverLift
-                onClick={() => executeQuickCommand(cmd)}
+                onClick={() => handleCommand(cmd)}
                 className="px-4 py-2 border border-borderDark bg-cardBg text-foreground font-mono text-xs uppercase hover:bg-accent hover:border-accent hover:text-background transition-colors duration-200"
               >
                 [{cmd}]
@@ -298,7 +358,6 @@ export default function TerminalConsole() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

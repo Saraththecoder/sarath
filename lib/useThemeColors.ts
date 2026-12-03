@@ -7,6 +7,8 @@ export interface PortfolioThemeColors {
   foreground: string;
   accent: string;
   accentFg: string;
+  cardBg: string;
+  cardElevated: string;
   borderDark: string;
   mutedGray: string;
   isLight: boolean;
@@ -17,6 +19,8 @@ const DEFAULT_COLORS: PortfolioThemeColors = {
   foreground: "#EDEDEF",
   accent: "#E50914",
   accentFg: "#FFFFFF",
+  cardBg: "#0F0F12",
+  cardElevated: "#16161B",
   borderDark: "#1E1E24",
   mutedGray: "#8A8A93",
   isLight: false,
@@ -33,6 +37,8 @@ function readThemeColors(): PortfolioThemeColors {
     foreground: read("--foreground", DEFAULT_COLORS.foreground),
     accent: read("--accent", DEFAULT_COLORS.accent),
     accentFg: read("--accent-fg", DEFAULT_COLORS.accentFg),
+    cardBg: read("--card-bg", DEFAULT_COLORS.cardBg),
+    cardElevated: read("--card-elevated", DEFAULT_COLORS.cardElevated),
     borderDark: read("--border-dark", DEFAULT_COLORS.borderDark),
     mutedGray: read("--muted-gray", DEFAULT_COLORS.mutedGray),
     isLight:
